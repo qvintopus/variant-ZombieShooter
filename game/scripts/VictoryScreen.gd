@@ -170,6 +170,11 @@ func _party_label(text: String, color: Color) -> Label:
 
 ## The next home base visit hands them to the player.
 func _stash_weapons() -> void:
+	stash_run_loot()
+
+## The run's weapons (hand and backpack) and currencies go to the home base.
+## Also used by the tutorial's extract (TutorialDirector).
+static func stash_run_loot() -> void:
 	# a ghost-tier co-op guest keeps nothing (GuestTier)
 	if !GuestTier.keeps_loot():
 		return

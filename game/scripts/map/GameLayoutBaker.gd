@@ -5,6 +5,10 @@ class_name GameLayoutBaker
 extends LayoutBaker
 
 const TD:String = "res://addons/top_down/"
+## Rooms of this campaign get a TutorialDirector.
+const TUTORIAL_CAMPAIGN:StringName = &"tutorial"
+## Starting weapons a tutorial room hands out (guns, before the arena waves).
+const TUTORIAL_WEAPONS:PackedStringArray = ["Gun", "Shotgun", "Assault Riffle"]
 
 ## Enemy / boss ids (read only).
 @export_file("*.json") var balance_path:String = "res://game/balance/balance.json"
@@ -76,14 +80,17 @@ func _bake_extras(out:SceneText, layout:RoomLayoutResource, ctx:Dictionary)->voi
 		var _spot_paths:PackedStringArray = []
 		for _i:int in _weapon_spots.size():
 			_spot_paths.append("NodePath(\"WeaponSpot%d\")" % (_i + 1))
-		out.node("StartingWeapon", ".", {
+		var _weapon_props:Dictionary = {
 			"script": out.ext("Script", TD + "scripts/arena/StartingWeaponSpawner.gd"),
 			"exit_nodes": "[%s]" % ", ".join(ctx.door_names),
 			"position_nodes": "[%s]" % ", ".join(_spot_paths),
 			"weapon_database": out.ext("Resource", TD + "resources/ItemCollectionResource/weapon_database.tres"),
 			"weapon_pickup_instance_resource": out.ext("Resource", TD + "resources/InstanceResources/pickups/item_pickup_instance_resource.tres"),
 			"scene_transition_resource": out.ext("Resource", TD + "resources/global_resources/scene_transition_resource.tres"),
-		}, "", "Node2D")
+		}
+		if layout.campaign == TUTORIAL_CAMPAIGN:
+			_weapon_props.allowed_weapons = var_to_str(TUTORIAL_WEAPONS)
+		out.node("StartingWeapon", ".", _weapon_props, "", "Node2D")
 		for _i:int in _weapon_spots.size():
 			out.node("WeaponSpot%d" % (_i + 1), "StartingWeapon", {"position": _weapon_spots[_i]}, "", "Marker2D")
 	out.node("RoomController", ".", {
@@ -96,6 +103,14 @@ func _bake_extras(out:SceneText, layout:RoomLayoutResource, ctx:Dictionary)->voi
 		"arena_entry": "NodePath(\"../ArenaEntry\")",
 	}, "", "Node")
 	out.node("GameHudOverlay", ".", {}, out.ext("PackedScene", "res://game/scenes/game_hud_overlay.tscn"))
+	if layout.campaign == TUTORIAL_CAMPAIGN:
+		out.node("TutorialDirector", ".", {
+			"script": out.ext("Script", "res://game/scripts/tutorial/TutorialDirector.gd"),
+			"room_key": "\"%s\"" % layout.key,
+			"campaign_resource": out.ext("Resource", "res://game/resources/campaign_resource.tres"),
+			"room_state_resource": out.ext("Resource", TD + "resources/global_resources/room_state_resource.tres"),
+			"enemy_manager": "NodePath(\"../EnemyManager\")",
+		}, "", "Node")
 
 ## Run-scoped resources FreshStart and HomeBase reset.
 func _run_resources(out:SceneText)->PackedStringArray:

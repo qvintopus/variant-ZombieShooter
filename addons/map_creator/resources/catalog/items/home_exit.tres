@@ -4,6 +4,32 @@
 [ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapPropertySpec.gd" id="2_hkcth"]
 [ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapCatalogItem.gd" id="3_ippeq"]
 
+[sub_resource type="Resource" id="Resource_scene"]
+script = ExtResource("2_hkcth")
+key = &"scene"
+label = "Leads to"
+type = 3
+node_property = &"scene_path"
+optional = true
+hint = "Room scene the stairs start (default: the New Game start room)."
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_hkcth")
+key = &"title"
+label = "Title"
+type = 3
+node_property = &"title"
+optional = true
+
+[sub_resource type="Resource" id="Resource_ngplus"]
+script = ExtResource("2_hkcth")
+key = &"ng_plus"
+label = "Needs New Game+"
+type = 2
+node_property = &"requires_ng_plus"
+optional = true
+hint = "Hidden and shut until New Game+ is unlocked."
+
 [resource]
 script = ExtResource("3_ippeq")
 id = &"home_exit"
@@ -16,4 +42,5 @@ node_name = "HomeExit"
 fixed_props = {
 "home_base": "NodePath(\"../../HomeBase\")"
 }
+properties = Array[ExtResource("2_hkcth")]([SubResource("Resource_scene"), SubResource("Resource_title"), SubResource("Resource_ngplus")])
 legend = ">"

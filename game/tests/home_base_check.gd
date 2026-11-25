@@ -238,7 +238,10 @@ func _check_chest()->void:
 ## The NEW GAME+ stairs: there once New Game+ is unlocked, leading to room_P00.
 func _check_ng_plus_stairs()->void:
 	var _mission:HomeExitGate = _room.get_node("Behind/HomeExit")
-	var _plus:HomeExitGate = _room.get_node("Behind/HomeExitNGPlus")
+	var _plus:HomeExitGate = null
+	for _node:Node in _room.find_children("HomeExit*", "HomeExitGate", true, false):
+		if (_node as HomeExitGate).requires_ng_plus:
+			_plus = _node
 	check(!_mission.requires_ng_plus && _mission.visible && _mission.scene_path == N00, "home: MISSION stairs always there, to room_N00")
 	check(_plus.requires_ng_plus && _plus.scene_path == "res://game/scenes/room_P00.tscn", "home: NEW GAME+ stairs lead to room_P00")
 	check((_plus.get_node("Label") as Label).text == "NEW GAME+", "home: NEW GAME+ stairs labelled")

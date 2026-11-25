@@ -414,7 +414,7 @@ func _play_portals()->void:
 	_hub.queue_free()
 	await _frames(2)
 
-## Reaching the victory screen unlocks New Game+, and the title shows it only then.
+## Reaching the victory screen unlocks New Game+ (the Home Base stairs then show it).
 ## Uses a scratch save name so the player's own save is untouched.
 func _play_victory_unlock()->void:
 	var _campaign:CampaignResource = load("res://game/resources/campaign_resource.tres")
@@ -423,20 +423,17 @@ func _play_victory_unlock()->void:
 	_campaign.resource_name = "CampaignCheck"
 	_campaign.ng_plus_unlocked = false
 
+	# New Game+ starts from the Home Base stairs (home_base_check), not the title
 	var _title:Node = (load(SCENES + "title.tscn") as PackedScene).instantiate()
 	add_child(_title)
 	await _frames(2)
-	var _entry:Control = _title.get_node("MarginContainer/Control/Body/TitleMenu/NewGamePlus")
-	check(!_entry.visible, "title hides New Game+ while locked")
-	check(_title.get_node("NewGameComponent").scene_path == SCENES + "room_N00.tscn", "New Game starts room_N00")
-	check(_title.get_node("NewGamePlusComponent").scene_path == SCENES + "room_P00.tscn", "New Game+ starts room_P00")
+	check(_title.get_node_or_null("MarginContainer/Control/Body/TitleMenu/NewGamePlus") == null, "the title has no New Game+ button")
 
 	var _victory:Node = (load(VICTORY) as PackedScene).instantiate()
 	add_child(_victory)
 	await _frames(2)
 	check(_campaign.ng_plus_unlocked, "the victory screen unlocks New Game+")
 	check(FileAccess.file_exists("user://CampaignCheck.tres"), "the unlock is saved")
-	check(_entry.visible, "title shows New Game+ once unlocked")
 	_victory.queue_free()
 	_title.queue_free()
 	await _frames(2)

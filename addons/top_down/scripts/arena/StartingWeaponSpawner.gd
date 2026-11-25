@@ -9,6 +9,10 @@ extends Node2D
 
 @export var weapon_pickup_instance_resource:InstanceResource
 
+## Weapon names to pick from (empty: every unlocked weapon). The tutorial hands
+## out guns only.
+@export var allowed_weapons:PackedStringArray
+
 ## An entry tag means the player walked back in through a door, not a new run
 @export var scene_transition_resource:SceneTransitionResource
 
@@ -41,6 +45,8 @@ func _place_pickups()->void:
 	var _item_list:Array[WeaponItemResource]
 	for _item:WeaponItemResource in weapon_database.list:
 		if !_item.unlocked:
+			continue
+		if !allowed_weapons.is_empty() && !allowed_weapons.has(_item.resource_name):
 			continue
 		_item_list.append(_item)
 	

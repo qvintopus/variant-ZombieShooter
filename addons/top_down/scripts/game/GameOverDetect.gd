@@ -35,6 +35,12 @@ func on_player_dead()->void:
 func on_delay()->void:
 	if overlay_scene != null:
 		await _play_overlay()
+	# The tutorial rooms route deaths themselves (TutorialDirector.death_scene):
+	# T00 starts over, the boss room goes to the Home Base.
+	var _director:Node = get_tree().get_first_node_in_group(&"tutorial_director")
+	if _director != null && _director.has_method(&"death_scene"):
+		Transition.change_scene(_director.death_scene())
+		return
 	var next_scene:PackedScene = load(game_over_scene_path)
 	assert(next_scene != null)
 	var scene_tree:SceneTree = get_tree()

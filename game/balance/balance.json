@@ -773,6 +773,115 @@
 				}
 			}
 		},
+		"tutorial_giant_zombie": {
+			"scene": "res://addons/top_down/scenes/actors/giant_zombie_tutorial_boss.tscn",
+			"instance": "res://addons/top_down/resources/InstanceResources/actors/giant_zombie_tutorial_instance_resource.tres",
+			"drops": {
+				"coin": 5,
+				"meat": 4,
+				"slime": 1,
+				"boss_crystal": 1
+			},
+			"health": 180,
+			"movement": {
+				"acceleration": 250,
+				"max_speed": 32
+			},
+			"resistances": 0,
+			"hit_invulnerability": 0,
+			"slow": {
+				"slow_multiplier": 0.5,
+				"linger_time": 0.1
+			},
+			"ai": {
+				"attack_distance": 20,
+				"TileNavigationGetter": {
+					"reached_distance": 2
+				},
+				"ProximityAttack": {
+					"start_delay": 1
+				},
+				"TargetDirection": {
+					"retarget_distance": 16,
+					"straight_path_distance": 80
+				}
+			},
+			"drop_chance": 1,
+			"attack_loop": {
+				"start_delay": 1.5,
+				"attack_gap": 0.8,
+				"enrage_health": 0.4,
+				"enrage_speed": 1.3,
+				"enrage_time_scale": 0.7,
+				"Slam": {
+					"kickback_radius": 48,
+					"kickback_max": 160,
+					"kickback_min": 60,
+					"windup": 0.75,
+					"recovery": 0.8,
+					"cooldown": 1.5,
+					"min_distance": 0,
+					"max_distance": 40,
+					"min_health": 0,
+					"max_health": 1,
+					"weight": 3
+				},
+				"Charge": {
+					"speed": 200,
+					"acceleration": 1500,
+					"duration": 0.9,
+					"kickback": 180,
+					"wall_stun": 1.6,
+					"windup": 0.8,
+					"recovery": 0.5,
+					"cooldown": 7,
+					"min_distance": 64,
+					"max_distance": 200,
+					"min_health": 0,
+					"max_health": 1,
+					"weight": 2
+				},
+				"Roar": {
+					"instance_resource": "zombie",
+					"count": 1,
+					"child_limit": 2,
+					"easy_count": 1,
+					"easy_child_limit": 1,
+					"spawn_radius": 28,
+					"windup": 0.6,
+					"recovery": 0.6,
+					"cooldown": 12,
+					"min_distance": 0,
+					"max_distance": 9999,
+					"min_health": 0,
+					"max_health": 0.75,
+					"weight": 1.5
+				}
+			},
+			"damage_areas": {
+				"SlamDamage": {
+					"damage": 10.0,
+					"critical_chance": 0,
+					"critical_multiply": 1,
+					"kickback": 0,
+					"radius": 44
+				},
+				"SlamPush": {
+					"damage": 0,
+					"critical_chance": 0,
+					"critical_multiply": 1,
+					"kickback": 0,
+					"radius": 52
+				},
+				"ChargeDamage": {
+					"damage": 8.0,
+					"critical_chance": 0,
+					"critical_multiply": 1,
+					"kickback": 0,
+					"radius": 18
+				}
+			}
+		},
 		"broodmother": {
 			"scene": "res://addons/top_down/scenes/actors/broodmother_boss.tscn",
 			"instance": "res://addons/top_down/resources/InstanceResources/actors/broodmother_instance_resource.tres",

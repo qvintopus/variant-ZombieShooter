@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MapCatalogItem" format=3]
+
+[ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapPropertySpec.gd" id="1_spec"]
+[ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapCatalogItem.gd" id="2_item"]
+
+[sub_resource type="Resource" id="Resource_text"]
+script = ExtResource("1_spec")
+key = &"text"
+label = "Text"
+type = 3
+node_property = &"text"
+hint = "Shown while the player stands nearby. {action} becomes its key, e.g. {action_2} or {ability_1}."
+
+[sub_resource type="Resource" id="Resource_radius"]
+script = ExtResource("1_spec")
+key = &"radius"
+label = "Radius"
+node_property = &"radius"
+min_value = 0.0
+max_value = 8.0
+
+[resource]
+script = ExtResource("2_item")
+id = &"tutorial_hint"
+display_name = "Hint zone"
+color = Color(1, 0.95, 0.55, 1)
+description = "Shows a hint line on screen while the player is within radius cells."
+tags = PackedStringArray("hint", "tutorial", "text", "help")
+scene_path = "res://game/scenes/tutorial/tutorial_hint_zone.tscn"
+parent_path = "Behind"
+defaults = {
+"radius": 2,
+"text": "Hint"
+}
+properties = Array[ExtResource("1_spec")]([SubResource("Resource_text"), SubResource("Resource_radius")])
+legend = "!"

@@ -827,6 +827,19 @@ position = Vector2(80, 728)
 position = Vector2(176, 776)
 home_base = NodePath("../../HomeBase")
 
+[node name="HomeExit2" parent="Behind" node_paths=PackedStringArray("home_base") instance=ExtResource("18_home_exit")]
+position = Vector2(16, 712)
+home_base = NodePath("../../HomeBase")
+scene_path = "res://game/scenes/room_P00.tscn"
+title = "NEW GAME+"
+requires_ng_plus = true
+
+[node name="HomeExit3" parent="Behind" node_paths=PackedStringArray("home_base") instance=ExtResource("18_home_exit")]
+position = Vector2(112, 760)
+home_base = NodePath("../../HomeBase")
+scene_path = "res://game/scenes/room_T00.tscn"
+title = "TUTORIAL"
+
 [node name="HomeBase" type="Node" parent="." node_paths=PackedStringArray("water_gun_spot", "piston_grid")]
 script = ExtResource("21_HomeBase")
 player_reference = ExtResource("22_player_refer")

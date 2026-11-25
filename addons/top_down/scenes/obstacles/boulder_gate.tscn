@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/top_down/scripts/obstackles/BoulderGate.gd" id="1_gate"]
+[ext_resource type="Texture2D" path="res://addons/top_down/assets/images/misc/boulder_32x32_strip4.png" id="2_tex"]
+[ext_resource type="Script" path="res://addons/great_games_library/nodes/AreaTransmitter/AreaReceiver2D.gd" id="3_recv"]
+[ext_resource type="Resource" uid="uid://dfx5wg7nqxg5b" path="res://addons/top_down/resources/arena_resources/obstacle_astargrid_resource.tres" id="4_astar"]
+[ext_resource type="Resource" path="res://addons/top_down/resources/global_resources/room_state_resource.tres" id="5_room"]
+
+[node name="BoulderGate" type="Node2D" node_paths=PackedStringArray("sprite", "body", "hurtbox")]
+y_sort_enabled = true
+script = ExtResource("1_gate")
+sprite = NodePath("Sprite2D")
+body = NodePath("StaticBody2D")
+hurtbox = NodePath("Hurtbox")
+astargrid_resource = ExtResource("4_astar")
+room_state_resource = ExtResource("5_room")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_tex")
+hframes = 4
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_recv")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox"]
+polygon = PackedVector2Array(-16, -4, 0, 6, 16, -4, 0, -14)

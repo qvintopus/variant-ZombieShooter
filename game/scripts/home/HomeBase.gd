@@ -9,6 +9,15 @@ class_name HomeBase
 extends Node
 
 const WATER_GUN:String = "Water Gun"
+## First visit (after the tutorial): a few hint lines explain the home base once.
+const CAMPAIGN:CampaignResource = preload("res://game/resources/campaign_resource.tres")
+const INTRO_LINES:PackedStringArray = [
+	"Welcome to your Home Base - you return here after every mission",
+	"Weapons you extract with are kept here. Use the chest and the workbenches",
+	"Co-op: play with friends from the comms terminal",
+	"Take the MISSION stairs to start a run, or TUTORIAL to practice again",
+]
+const INTRO_LINE_TIME:float = 4.5
 
 @export var player_reference:ReferenceNodeResource
 @export var scene_transition_resource:SceneTransitionResource
@@ -90,6 +99,29 @@ func _ready()->void:
 	_place_pickups.call_deferred()
 	if Net.is_ghost():
 		_place_rejoin_portal.call_deferred()
+	_ready_intro()
+
+## Starts the first-visit explainer unless it was seen already.
+func _ready_intro()->void:
+	# CONST.prop would read a stale compile-time value: go through a var
+	var _campaign:CampaignResource = CAMPAIGN
+	if !_campaign.home_intro_seen:
+		_play_intro.call_deferred()
+
+## The first-visit explainer on the HUD hint line; seen once it starts.
+func _play_intro()->void:
+	var _overlay:GameHudOverlay = GameHudOverlay.find(get_tree())
+	if _overlay == null:
+		return
+	var _campaign:CampaignResource = CAMPAIGN
+	_campaign.mark_home_intro_seen()
+	for _line:String in INTRO_LINES:
+		if !is_inside_tree():
+			return
+		_overlay.show_hint(_line)
+		await get_tree().create_timer(INTRO_LINE_TIME, false).timeout
+	if is_inside_tree():
+		_overlay.hide_hint()
 
 ## Co-op ghost: a portal back into the host's game, near where we stand.
 const PORTAL_OFFSETS:Array[Vector2] = [Vector2(48, -24), Vector2(-48, -24), Vector2(48, 24), Vector2(64, 0), Vector2(-64, 0)]

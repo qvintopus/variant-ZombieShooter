@@ -76,6 +76,25 @@ script = ExtResource("1_lxfxu")
 item_id = &"stash_lever"
 cell = Vector2i(46, 38)
 
+[sub_resource type="Resource" id="Resource_nje5w"]
+script = ExtResource("1_lxfxu")
+item_id = &"home_exit"
+cell = Vector2i(50, 44)
+props = {
+"scene": "res://game/scenes/room_T00.tscn",
+"title": "TUTORIAL"
+}
+
+[sub_resource type="Resource" id="Resource_kaa1r"]
+script = ExtResource("1_lxfxu")
+item_id = &"home_exit"
+cell = Vector2i(44, 44)
+props = {
+"ng_plus": true,
+"scene": "res://game/scenes/room_P00.tscn",
+"title": "NEW GAME+"
+}
+
 [resource]
 script = ExtResource("2_8i5v4")
 key = "H00"
@@ -1433,4 +1452,4 @@ Vector2i(55, 43): Vector3i(30, 0, 3),
 Vector2i(55, 44): Vector3i(30, 0, 3),
 Vector2i(55, 45): Vector3i(30, 0, 3)
 })
-entities = Array[ExtResource("1_lxfxu")]([SubResource("Resource_lxfxu"), SubResource("Resource_8i5v4"), SubResource("Resource_tsg7m"), SubResource("Resource_ujo7f"), SubResource("Resource_ttcfr"), SubResource("Resource_geirb"), SubResource("Resource_gawf0"), SubResource("Resource_uekn1"), SubResource("Resource_wqns7"), SubResource("Resource_y7rei"), SubResource("Resource_g3ug7"), SubResource("Resource_ixgfw"), SubResource("Resource_onpok"), SubResource("Resource_xy61q")])
+entities = Array[ExtResource("1_lxfxu")]([SubResource("Resource_lxfxu"), SubResource("Resource_8i5v4"), SubResource("Resource_tsg7m"), SubResource("Resource_ujo7f"), SubResource("Resource_ttcfr"), SubResource("Resource_geirb"), SubResource("Resource_gawf0"), SubResource("Resource_uekn1"), SubResource("Resource_wqns7"), SubResource("Resource_y7rei"), SubResource("Resource_g3ug7"), SubResource("Resource_ixgfw"), SubResource("Resource_onpok"), SubResource("Resource_xy61q"), SubResource("Resource_nje5w"), SubResource("Resource_kaa1r")])

@@ -2,7 +2,16 @@
 
 [ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapCatalogOperation.gd" id="1_tnobk"]
 [ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapPropertySpec.gd" id="2_kpxk5"]
+
 [ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapCatalogItem.gd" id="3_ujhlc"]
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_kpxk5")
+key = &"weapon"
+label = "Always a weapon"
+type = 2
+node_property = &"guaranteed_weapon"
+optional = true
 
 [resource]
 script = ExtResource("3_ujhlc")
@@ -11,4 +20,5 @@ display_name = "Loot box"
 color = Color(0.85, 0.65, 0.2, 1)
 tags = PackedStringArray("loot", "chest", "box")
 scene_path = "res://addons/top_down/scenes/interactables/loot_box.tscn"
+properties = Array[ExtResource("2_kpxk5")]([SubResource("Resource_weapon")])
 legend = "L"

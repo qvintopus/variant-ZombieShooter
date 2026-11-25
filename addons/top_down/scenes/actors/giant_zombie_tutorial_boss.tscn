@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bt5n4yo1555o1" path="res://addons/top_down/scenes/actors/giant_zombie_boss.tscn" id="1_boss"]
+
+[node name="GiantZombieBoss" instance=ExtResource("1_boss")]

@@ -10,10 +10,14 @@ extends Area2D
 ## Mission start room
 @export_file("*.tscn") var scene_path:String = "res://game/scenes/room_N00.tscn"
 @export var hint_label:Label
+## Sign above the stairs ("MISSION", "TUTORIAL"); empty keeps the scene's text.
+@export var title:String
+@export var title_label:Label
 ## Hidden and shut until New Game+ is unlocked.
 @export var requires_ng_plus:bool
 @export var campaign_resource:CampaignResource
 
+const CAMPAIGN_PATH:String = "res://game/resources/campaign_resource.tres"
 const TRANSITION_BOOL_PATH := "res://addons/top_down/resources/global_resources/transition_bool_resource.tres"
 var _transition_bool:BoolResource = load(TRANSITION_BOOL_PATH)
 var _leaving:bool
@@ -23,8 +27,12 @@ func _ready()->void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	hint_label.visible = false
+	if title_label != null && !title.is_empty():
+		title_label.text = title
 	if requires_ng_plus:
-		assert(campaign_resource != null)
+		# baked stairs (map creator) don't wire it: the game's one campaign resource
+		if campaign_resource == null:
+			campaign_resource = load(CAMPAIGN_PATH)
 		if !Net.is_guest():
 			campaign_resource.load_resource()
 		campaign_resource.updated.connect(_refresh_lock)

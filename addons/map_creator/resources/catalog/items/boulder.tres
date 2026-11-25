@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapCatalogItem" format=3]
+
+[ext_resource type="Script" path="res://addons/map_creator/scripts/data/MapCatalogItem.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"boulder"
+display_name = "Boulder gate"
+color = Color(0.45, 0.42, 0.6, 1)
+description = "Blocks its cell until bombs (Q) blow it apart; only ability damage hits it."
+tags = PackedStringArray("boulder", "rock", "gate", "bomb", "destructible")
+scene_path = "res://addons/top_down/scenes/obstacles/boulder_gate.tscn"
+legend = "&"

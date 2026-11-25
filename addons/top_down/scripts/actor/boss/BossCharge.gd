@@ -89,6 +89,7 @@ func perform()->void:
 		_elapsed += _delta
 		if !has_hit:
 			damage_transmitter.check_transmission()
+		_smash_boulder_ahead()
 		var _moved:float = character.global_position.distance_to(_previous)
 		_previous = character.global_position
 		# after speeding up, barely moving means something blocks
@@ -109,6 +110,16 @@ func _end_charge()->void:
 	stats_resource.acceleration = saved_acceleration
 	character.collision_mask = saved_collision_mask
 	input_resource.set_axis(Vector2.ZERO)
+
+## Boulders (BoulderGate) don't stop a charge: they burst.
+func _smash_boulder_ahead()->void:
+	var _collision:KinematicCollision2D = character.move_and_collide(global_direction * 6.0, true)
+	if _collision == null:
+		return
+	var _body:Node = _collision.get_collider() as Node
+	var _boulder:BoulderGate = _body.get_parent() as BoulderGate if _body != null else null
+	if _boulder != null:
+		_boulder.smash()
 
 func _is_wall_ahead()->bool:
 	var _collision:KinematicCollision2D = character.move_and_collide(global_direction * 4.0, true)

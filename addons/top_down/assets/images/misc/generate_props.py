@@ -3,6 +3,7 @@
   portal_32x32_strip6.png    frame 0 a dormant stone ring, frames 1-5 its vortex swirling
   loot_box_24x24_strip2.png  frame 0 closed, frame 1 open with the gold showing
   storage_chest_24x24_strip2.png  home chest: frame 0 shut, frame 1 lid up, dark inside
+  boulder_32x32_strip4.png   bomb-able boulder gate: frame 0 whole, 1 cracked, 2 crumbling, 3 rubble
   shrine_24x32_sheet4x3.png  healing shrine: row = tier (1/2/3 uses: stone/silver/gold),
                              column = uses left (0 spent ... 3), pips on the plinth
 
@@ -280,6 +281,94 @@ def shrine_frame(tier, left):
 	return rows
 
 
+BOULDER = 32
+# Boulder pile centre and radii (it sits on a 32x16 floor diamond, base at y 24).
+BOULDER_X, BOULDER_Y, BOULDER_RX, BOULDER_RY = 16.0, 15.0, 13.5, 11.0
+# Lumps on top of the main mass: (x, y, rx, ry).
+BOULDER_LUMPS = [(9.5, 17.0, 7.0, 6.5), (22.0, 16.5, 7.5, 7.0), (15.5, 9.5, 8.0, 6.5)]
+# Crack polylines (pixel steps) drawn on frame 1.
+BOULDER_CRACKS = [[(16, 5), (15, 8), (17, 11), (15, 14), (16, 17), (14, 20)],
+	[(17, 11), (20, 13), (23, 13), (25, 16)],
+	[(15, 14), (11, 15), (8, 18)]]
+# Deeper cracks of frame 2 (with frame 1's).
+BOULDER_CRACKS_DEEP = [[(9, 13), (11, 16), (10, 19), (12, 22)],
+	[(22, 9), (21, 12), (24, 15), (23, 19), (25, 22)],
+	[(13, 7), (17, 7), (19, 9)]]
+# Frame 2: the top lump has come off; loose stones at the foot: (x, y, rx, ry).
+CRUMBLE_STONES = [(5, 24, 3.0, 2.0), (27, 23, 3.2, 2.2), (14, 27, 2.6, 1.6)]
+# Rubble stones left on frame 3: (x, y, rx, ry).
+RUBBLE = [(8, 22, 4.0, 2.5), (15, 24, 5.0, 3.0), (23, 22, 4.5, 2.5), (19, 19, 3.0, 2.0), (11, 19, 2.5, 1.8), (26, 25, 2.5, 1.6)]
+
+
+def lump_distance(x, y, lumps):
+	"""Smallest elliptic radius over the lumps (1.0 on the edge of the nearest)."""
+	best = 9.0
+	for (cx, cy, rx, ry) in lumps:
+		best = min(best, math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry))
+	return best
+
+
+def shade_stone(x, y, cx, cy, rx, ry, d):
+	"""Stone colour lit from the top-left."""
+	light = -((x + 0.5 - cx) / rx) * 0.55 - ((y + 0.5 - cy) / ry) * 0.75
+	if d > 0.86:
+		return OUTLINE
+	if light > 0.55:
+		return STONE[3]
+	if light > -0.05:
+		return STONE[2]
+	if light > -0.6:
+		return STONE[1]
+	return STONE[0]
+
+
+def boulder_frame(frame):
+	rows = blank(BOULDER, BOULDER)
+	# Shadow diamond on the floor.
+	for y in range(18, 31):
+		for x in range(BOULDER):
+			if abs(x + 0.5 - 16) / 15 + abs(y + 0.5 - 24) / 7 <= 1.0:
+				rows[y][x] = (20, 10, 24, 120)
+	if frame == 3:
+		for (cx, cy, rx, ry) in RUBBLE:
+			for y in range(BOULDER):
+				for x in range(BOULDER):
+					d = math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry)
+					if d <= 1.0:
+						rows[y][x] = shade_stone(x, y, cx, cy, rx, ry, d)
+		return rows
+	lumps = [(BOULDER_X, BOULDER_Y + 3, BOULDER_RX, BOULDER_RY - 3)] + BOULDER_LUMPS
+	if frame == 2:
+		# the top lump broke off and the pile sagged
+		lumps = [(BOULDER_X, BOULDER_Y + 4, BOULDER_RX, BOULDER_RY - 4)] + BOULDER_LUMPS[:2]
+	for y in range(BOULDER):
+		for x in range(BOULDER):
+			d = lump_distance(x, y, lumps)
+			if d > 1.0:
+				continue
+			# shade by the lump the pixel belongs to
+			for (cx, cy, rx, ry) in sorted(lumps, key=lambda l: math.hypot((x + 0.5 - l[0]) / l[2], (y + 0.5 - l[1]) / l[3])):
+				rows[y][x] = shade_stone(x, y, cx, cy, rx, ry, d)
+				break
+	if frame == 2:
+		for (cx, cy, rx, ry) in CRUMBLE_STONES:
+			for y in range(BOULDER):
+				for x in range(BOULDER):
+					d = math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry)
+					if d <= 1.0:
+						rows[y][x] = shade_stone(x, y, cx, cy, rx, ry, d)
+	if frame in (1, 2):
+		for line in BOULDER_CRACKS + (BOULDER_CRACKS_DEEP if frame == 2 else []):
+			for (ax, ay), (bx, by) in zip(line, line[1:]):
+				steps = max(abs(bx - ax), abs(by - ay))
+				for i in range(steps + 1):
+					px = round(ax + (bx - ax) * i / steps)
+					py = round(ay + (by - ay) * i / steps)
+					if rows[py][px] != CLEAR and rows[py][px] != OUTLINE:
+						rows[py][px] = OUTLINE
+	return rows
+
+
 def sheet(frame_rows):
 	rows = []
 	for frames in frame_rows:
@@ -299,6 +388,7 @@ def main():
 	write_png(os.path.join(HERE, 'portal_32x32_strip6.png'), strip([portal_frame(i) for i in range(PORTAL_FRAMES)]))
 	write_png(os.path.join(HERE, 'loot_box_24x24_strip2.png'), strip([loot_box_frame(i) for i in range(2)]))
 	write_png(os.path.join(HERE, 'storage_chest_24x24_strip2.png'), strip([storage_chest_frame(i) for i in range(2)]))
+	write_png(os.path.join(HERE, 'boulder_32x32_strip4.png'), strip([boulder_frame(i) for i in range(4)]))
 	write_png(os.path.join(HERE, 'shrine_24x32_sheet4x3.png'), sheet([[shrine_frame(t, min(u, t)) for u in range(4)] for t in (1, 2, 3)]))
 
 

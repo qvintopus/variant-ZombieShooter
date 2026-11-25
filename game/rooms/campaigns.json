@@ -71,5 +71,20 @@
 		"id": "new_game_plus",
 		"nodes": {},
 		"start": "P00"
+	},
+	{
+		"display_name": "Tutorial",
+		"id": "tutorial",
+		"nodes": {
+			"T00": [
+				0.0,
+				0.0
+			],
+			"T01": [
+				240.0,
+				0.0
+			]
+		},
+		"start": "T00"
 	}
 ]

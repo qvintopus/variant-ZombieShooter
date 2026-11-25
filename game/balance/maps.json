@@ -1932,6 +1932,92 @@
 				}
 			},
 			"loot_multiplier": 1.0
+		},
+		"room_T00": {
+			"scene": "res://game/scenes/room_T00.tscn",
+			"sections": {
+				"Section1": {
+					"spawn_density": 1,
+					"free_distance": 8,
+					"waves": [
+						{
+							"count": 1,
+							"enemies": [
+								"zombie_crawler"
+							]
+						}
+					]
+				},
+				"Section2": {
+					"spawn_density": 2,
+					"free_distance": 8,
+					"waves": [
+						{
+							"count": 8,
+							"enemies": [
+								"zombie",
+								"zombie_crawler"
+							]
+						},
+						{
+							"count": 8,
+							"enemies": [
+								"zombie",
+								"zombie_crawler"
+							]
+						}
+					]
+				}
+			},
+			"spawn_points": {
+				"Spawn_S1_1": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_1": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_2": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_3": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_4": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_5": {
+					"max_simultaneous": 6
+				},
+				"Spawn_S2_6": {
+					"max_simultaneous": 6
+				}
+			},
+			"loot_multiplier": 1.0
+		},
+		"room_T01": {
+			"scene": "res://game/scenes/room_T01.tscn",
+			"sections": {
+				"Section1": {
+					"spawn_density": 1,
+					"free_distance": 8,
+					"waves": [
+						{
+							"count": 1,
+							"is_boss": true,
+							"display_name": "GIANT ZOMBIE",
+							"enemies": [
+								"tutorial_giant_zombie"
+							]
+						}
+					]
+				}
+			},
+			"spawn_points": {
+				"SpawnBoss": {
+					"max_simultaneous": 1
+				}
+			},
+			"loot_multiplier": 1.0
 		}
 	}
 }

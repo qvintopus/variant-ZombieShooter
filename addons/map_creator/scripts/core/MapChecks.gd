@@ -55,7 +55,8 @@ static func link_problems(creator:MapCreator)->Array[Dictionary]:
 static func walkable(layout:RoomLayoutResource, cell:Vector2i, blocked:Dictionary, holes:TileMapLayer)->bool:
 	return layout.floor.has(cell) && !blocked.has(cell) && holes.get_cell_source_id(cell) == -1
 
-## Cells reachable from the player spawn (and every door / portal: a way in).
+## Cells reachable from the player spawn (and every door / portal: a way in), dashing
+## over one-cell pits.
 static func reachable(creator:MapCreator, blocked:Dictionary)->Dictionary:
 	var _layout:RoomLayoutResource = creator.layout
 	var _seen:Dictionary = {}
@@ -74,6 +75,12 @@ static func reachable(creator:MapCreator, blocked:Dictionary)->Dictionary:
 			if !_seen.has(_n) && walkable(_layout, _n, blocked, creator.holes_layer):
 				_seen[_n] = true
 				_queue.append(_n)
+				continue
+			# a one-cell pit is crossed with a dash
+			var _past:Vector2i = _n + _d
+			if creator.holes_layer.get_cell_source_id(_n) != -1 && !_seen.has(_past) && walkable(_layout, _past, blocked, creator.holes_layer):
+				_seen[_past] = true
+				_queue.append(_past)
 	return _seen
 
 static func reachability(creator:MapCreator, blocked:Dictionary)->Array[Dictionary]:

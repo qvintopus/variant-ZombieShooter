@@ -4,13 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://yijv8vg6os5c" path="res://addons/top_down/assets/images/misc/stairs_strip2.png" id="2_tex"]
 [ext_resource type="Resource" path="res://addons/top_down/resources/ItemCollectionResource/weapon_inventory.tres" id="3_inv"]
 
-[node name="HomeExit" type="Area2D" node_paths=PackedStringArray("hint_label")]
+[node name="HomeExit" type="Area2D" node_paths=PackedStringArray("hint_label", "title_label")]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_gate")
 weapon_inventory = ExtResource("3_inv")
 hint_label = NodePath("HintLabel")
+title_label = NodePath("Label")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(0, -8, -16, 0, 0, 8, 16, 0)

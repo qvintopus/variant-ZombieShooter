@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tools/make_tutorial_layouts.gd" id="1_make"]
+
+[node name="MakeTutorialLayouts" type="Node"]
+script = ExtResource("1_make")

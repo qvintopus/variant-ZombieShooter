@@ -1,0 +1,1426 @@
+[gd_scene format=4 uid="uid://jfyfy1b7ned"]
+
+[ext_resource type="PackedScene" uid="uid://cpjckxc4g3s0w" path="res://addons/top_down/scenes/levels/room_template.tscn" id="1_room_templat"]
+[ext_resource type="PackedScene" uid="uid://cm475mndno581" path="res://addons/top_down/scenes/obstacles/block_wall.tscn" id="2_block_wall"]
+[ext_resource type="PackedScene" uid="uid://dcon4vj7ampja" path="res://addons/top_down/scenes/obstacles/door.tscn" id="3_door"]
+[ext_resource type="Script" uid="uid://xn2mpd4i3gl2" path="res://addons/top_down/scripts/arena/SpawnPoint.gd" id="4_SpawnPoint"]
+[ext_resource type="PackedScene" path="res://game/scenes/tutorial/tutorial_hint_zone.tscn" id="5_tutorial_hin"]
+[ext_resource type="PackedScene" path="res://addons/top_down/scenes/obstacles/portal.tscn" id="6_portal"]
+[ext_resource type="PackedScene" path="res://addons/top_down/scenes/obstacles/boulder_gate.tscn" id="7_boulder_gate"]
+[ext_resource type="Script" uid="uid://b82gi6nils34f" path="res://addons/top_down/scripts/arena/SpawnWaveList.gd" id="8_SpawnWaveLis"]
+[ext_resource type="Script" uid="uid://c4vi4hfp1xokj" path="res://addons/great_games_library/resources/InstanceResource/InstanceResource.gd" id="9_InstanceReso"]
+[ext_resource type="Resource" uid="uid://ddp7qf0qghy82" path="res://addons/top_down/resources/InstanceResources/actors/zomby_crawler_instance_resource.tres" id="10_zomby_crawle"]
+[ext_resource type="Resource" uid="uid://c05ys7ybsfv4u" path="res://addons/top_down/resources/InstanceResources/actors/zomby_instance_resource.tres" id="11_zomby_instan"]
+[ext_resource type="Resource" uid="uid://5emqdks7qgbm" path="res://addons/top_down/resources/global_resources/score_resource.tres" id="12_score_resour"]
+[ext_resource type="Resource" path="res://addons/top_down/resources/global_resources/meat_resource.tres" id="13_meat_resourc"]
+[ext_resource type="Resource" path="res://addons/top_down/resources/global_resources/slime_resource.tres" id="14_slime_resour"]
+[ext_resource type="Resource" path="res://addons/top_down/resources/global_resources/weapon_upgrade_resource.tres" id="15_weapon_upgra"]
+[ext_resource type="Resource" uid="uid://btej3lqnjytbl" path="res://addons/top_down/resources/ItemCollectionResource/weapon_inventory.tres" id="16_weapon_inven"]
+[ext_resource type="Resource" path="res://addons/top_down/resources/global_resources/inventory_grid.tres" id="17_inventory_gr"]
+[ext_resource type="Resource" uid="uid://7s3f02bpb1j8" path="res://addons/top_down/resources/global_resources/room_state_resource.tres" id="18_room_state_r"]
+[ext_resource type="Script" uid="uid://dnnatgkr4qvoh" path="res://game/scripts/FreshStart.gd" id="19_FreshStart"]
+[ext_resource type="Resource" uid="uid://b8o2o4evevl8k" path="res://addons/top_down/resources/ReferenceNodeResources/player_reference.tres" id="20_player_refer"]
+[ext_resource type="Resource" uid="uid://c5cbxaiec2jk1" path="res://addons/top_down/resources/global_resources/scene_transition_resource.tres" id="21_scene_transi"]
+[ext_resource type="Resource" path="res://game/resources/campaign_resource.tres" id="22_campaign_res"]
+[ext_resource type="Script" uid="uid://cp731snddafu0" path="res://addons/top_down/scripts/arena/StartingWeaponSpawner.gd" id="23_StartingWeap"]
+[ext_resource type="Resource" uid="uid://bytbvhnnajqxd" path="res://addons/top_down/resources/ItemCollectionResource/weapon_database.tres" id="24_weapon_datab"]
+[ext_resource type="Resource" uid="uid://b6mldf5iax3rj" path="res://addons/top_down/resources/InstanceResources/pickups/item_pickup_instance_resource.tres" id="25_item_pickup_"]
+[ext_resource type="Script" uid="uid://beja08wyrf37a" path="res://game/scripts/RoomController.gd" id="26_RoomControll"]
+[ext_resource type="Resource" path="res://game/resources/room_cleared_resource.tres" id="27_room_cleared"]
+[ext_resource type="Resource" uid="uid://c7ckp7i2820tg" path="res://addons/top_down/resources/arena_resources/fight_mode_resource.tres" id="28_fight_mode_r"]
+[ext_resource type="Resource" uid="uid://dmefbqytsy6x0" path="res://addons/top_down/resources/arena_resources/remaining_wave_count_resource.tres" id="29_remaining_wa"]
+[ext_resource type="PackedScene" path="res://game/scenes/game_hud_overlay.tscn" id="30_game_hud_ove"]
+[ext_resource type="Script" uid="uid://djs4qs2utkpnn" path="res://game/scripts/tutorial/TutorialDirector.gd" id="31_TutorialDire"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("8_SpawnWaveLis")
+count = 1
+instance_list = Array[ExtResource("9_InstanceReso")]([ExtResource("10_zomby_crawle")])
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("8_SpawnWaveLis")
+count = 8
+instance_list = Array[ExtResource("9_InstanceReso")]([ExtResource("11_zomby_instan"), ExtResource("10_zomby_crawle")])
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("8_SpawnWaveLis")
+count = 8
+instance_list = Array[ExtResource("9_InstanceReso")]([ExtResource("11_zomby_instan"), ExtResource("10_zomby_crawle")])
+
+[node name="Room" instance=ExtResource("1_room_templat")]
+
+[node name="FloorLayer" parent="Background"]
+tile_map_data = PackedByteArray("AAA4AAQAKAAAAAAAAAA5AAQAKAABAAEAAAA6AAQAKAABAAEAAAA7AAQAKAABAAEAAAA8AAQAKAACAAAAAAA2AAUAKAAAAAAAAAA3AAUAKAABAAEAAAA4AAUAKAACAAIAAAA5AAUAKAAAAAMAAAA6AAUAKAAAAAMAAAA7AAUAKAAAAAMAAAA8AAUAKAADAAEAAAA9AAUAKAABAAEAAAA+AAUAKAACAAAAAAAyAAYAKAAAAAAAAAAzAAYAKAABAAEAAAA0AAYAKAABAAEAAAA1AAYAKAABAAEAAAA2AAYAKAACAAIAAAA3AAYAKAAAAAMAAAA4AAYAKAAAAAMAAAA5AAYAKAAAAAMAAAA6AAYAKAAAAAMAAAA7AAYAKAAAAAMAAAA8AAYAKAAAAAMAAAA9AAYAKAAAAAMAAAA+AAYAKAAAAAIAAAAxAAcAKAAAAAAAAAAyAAcAKAACAAIAAAAzAAcAKAAAAAMAAAA0AAcAKAAAAAMAAAA1AAcAKAAAAAMAAAA2AAcAKAAAAAMAAAA3AAcAKAAAAAMAAAA4AAcAKAAAAAMAAAA5AAcAKAAAAAMAAAA6AAcAKAAAAAMAAAA7AAcAKAAAAAMAAAA8AAcAKAAAAAMAAAA9AAcAKAAAAAMAAAA+AAcAKAADAAEAAAA/AAcAKAACAAAAAAAvAAgAKAAAAAAAAAAwAAgAKAABAAEAAAAxAAgAKAACAAIAAAAyAAgAKAAAAAMAAAAzAAgAKAAAAAMAAAA0AAgAKAAAAAMAAAA1AAgAKAAAAAMAAAA2AAgAKAAAAAMAAAA3AAgAKAAAAAMAAAA4AAgAKAAAAAMAAAA5AAgAKAAAAAMAAAA6AAgAKAAAAAMAAAA7AAgAKAAAAAMAAAA8AAgAKAAAAAMAAAA9AAgAKAAAAAMAAAA+AAgAKAAAAAIAAAADAAkAKAAAAAAAAAAEAAkAKAABAAEAAAAFAAkAKAACAAAAAAAvAAkAKAAAAAEAAAAwAAkAKAAAAAMAAAAxAAkAKAADAAIAAAAyAAkAKAABAAIAAAAzAAkAKAABAAIAAAA0AAkAKAACAAEAAAA1AAkAKAAAAAMAAAA2AAkAKAAAAAMAAAA3AAkAKAAAAAMAAAA4AAkAKAAAAAMAAAA5AAkAKAAAAAMAAAA6AAkAKAAAAAMAAAA7AAkAKAAAAAMAAAA8AAkAKAAAAAMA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AAAKABQAKAAAAAMAAAALABQAKAAAAAMAAAAMABQAKAAAAAMAAAANABQAKAADAAIAAAAOABQAKAABAAAAAAAbABQAKAAAAAEAAAAcABQAKAAAAAMAAAAdABQAKAAAAAIAAAAvABQAKAADAAAAAAAwABQAKAABAAIAAAAxABQAKAACAAEAAAAyABQAKAAAAAMAAAAzABQAKAAAAAMAAAA0ABQAKAAAAAMAAAA1ABQAKAAAAAMAAAA2ABQAKAAAAAMAAAA3ABQAKAAAAAMAAAA4ABQAKAAAAAMAAAA5ABQAKAAAAAMAAAA6ABQAKAAAAAMAAAA7ABQAKAADAAIAAAA8ABQAKAABAAIAAAA9ABQAKAABAAAAAABDABQAKAAAAAEAAABEABQAKAAAAAMAAABFABQAKAAAAAMAAABGABQAKAAAAAMAAABHABQAKAAAAAIAAAADABUAKAAAAAEAAAAEABUAKAAAAAMAAAAFABUAKAAAAAMAAAAGABUAKAAAAAMAAAAHABUAKAAAAAMAAAAIABUAKAAAAAMAAAAJABUAKAAAAAMAAAAKABUAKAAAAAMAAAALABUAKAAAAAMAAAAMABUAKAADAAIAAAANABUAKAABAAAAAAAbABUAKAAAAAEAAAAcABUAKAAAAAMAAAAdABUAKAAAAAIAAAAxABUAKAADAAAAAAAyABUAKAACAAEAAAAzABUAKAAAAAMAAAA0ABUAKAAAAAMAAAA1ABUAKAAAAAMAAAA2ABUAKAAAAAMAAAA3ABUAKAAAAAMAAAA4ABUAKAAAAAMAAAA5ABUAKAAAAAMAAAA6ABUAKAADAAIAAAA7ABUAKAABAAAAAABDABUAKAAAAAEAAABEABUAKAAAAAMAAABFABUAKAAAAAMAAABGABUAKAAAAAMAAABHABUAKAAAAAIAAAADABYAKAAAAAEAAAAEABYAKAAAAAMAAAAFABYAKAAAAAMAAAAGABYAKAAAAAMAAAAHABYAKAAAAAMAAAAIABYAKAAAAAMAAAAJABYAKAAAAAMAAAAKABYAKAADAAIAAAALABYAKAABAAIAAAAMABYAKAABAAAAAAAbABYAKAAAAAEAAAAcABYAKAAAAAMAAAAdABYAKAAAAAIAAAAyABYAKAADAAAAAAAzABYAKAABAAIAAAA0ABYAKAABAAIAAAA1ABYAKAABAAIAAAA2ABYAKAADAAIAAAA3ABYAKAABAAIAAAA4ABYAKAABAAIAAAA5ABYAKAABAAIAAAA6ABYAKAABAAAAAABDABYAKAADAAAAAABEABYAKAABAAIAAABFABYAKAABAAIAAABGABYAKAABAAIAAABHABYAKAABAAAAAAADABcAKAADAAAAAAAEABcAKAABAAIAAAAFABcAKAABAAIAAAAGABcAKAABAAIAAAAHABcAKAABAAIAAAAIABcAKAABAAIAAAAJABcAKAABAAIAAAAKABcAKAABAAAAAAAbABcAKAAAAAEAAAAcABcAKAAAAAMAAAAdABcAKAAAAAIAAAA2ABcAKAADAAAAAAAbABgAKAAAAAEAAAAcABgAKAAAAAMAAAAdABgAKAAAAAIAAAAbABkAKAAAAAEAAAAcABkAKAAAAAMAAAAdABkAKAAAAAIAAAAaABoAKAAAAAAAAAAbABoAKAACAAIAAAAcABoAKAAAAAMAAAAdABoAKAADAAEAAAAeABoAKAABAAEAAAAfABoAKAACAAAAAAAZABsAKAAAAAAAAAAaABsAKAACAAIAAAAbABsAKAAAAAMAAAAcABsAKAAAAAMAAAAdABsAKAAAAAMAAAAeABsAKAAAAAMAAAAfABsAKAAAAAIAAAAZABwAKAAAAAEAAAAaABwAKAAAAAMAAAAbABwAKAAAAAMAAAAcABwAKAAAAAMAAAAdABwAKAAAAAMAAAAeABwAKAAAAAMAAAAfABwAKAAAAAIAAAAZAB0AKAADAAAAAAAaAB0AKAACAAEAAAAbAB0AKAAAAAMAAAAcAB0AKAAAAAMAAAAdAB0AKAAAAAMAAAAeAB0AKAAAAAMAAAAfAB0AKAAAAAIAAAAaAB4AKAADAAAAAAAbAB4AKAACAAEAAAAcAB4AKAAAAAMAAAAdAB4AKAADAAIAAAAeAB4AKAABAAIAAAAfAB4AKAABAAAAAAAbAB8AKAADAAAAAAAcAB8AKAABAAIAAAAdAB8AKAABAAAAAAA=")
+
+[node name="ObstacleLayer" parent="Background"]
+tile_map_data = PackedByteArray("AAAyAAoA//////////8zAAoA//////////85ABIA//////////86ABIA//////////8VAA8AKAAAAAAAAAAVABAAKAACAAAAAAAVABEAKAACAAAAAAAVABIAKAACAAAAAAAVABMAKAACAAAAAAAYAA8AKAAAAAAAAAAYABAAKAACAAAAAAAYABEAKAACAAAAAAAYABIAKAACAAAAAAAYABMAKAACAAAAAAA=")
+
+[node name="WallLayer_Ysorted" parent="."]
+tile_map_data = PackedByteArray("AAA3AAQAKAACAAIAAAA4AAMAKAABAAEAAAA5AAMAKAABAAEAAAA6AAMAKAABAAEAAAA7AAMAKAABAAEAAAA8AAQAKAADAAEAAAA8AAMAKAACAAAAAAA1AAUAKAACAAIAAAA2AAQAKAABAAEAAAA9AAQAKAABAAEAAAA+AAUAKAAAAAIAAAA+AAQAKAACAAAAAAAxAAYAKAACAAIAAAAyAAUAKAABAAEAAAAzAAUAKAABAAEAAAA0AAUAKAABAAEAAAA+AAYAKAADAAEAAAAwAAcAKAACAAIAAAA/AAcAKAABAAAAAAA/AAYAKAACAAAAAAAuAAgAKAAAAAEAAAAvAAcAKAABAAEAAAA+AAgAKAAAAAIAAAACAAkAKAACAAIAAAADAAgAKAABAAEAAAAEAAgAKAABAAEAAAAFAAkAKAADAAEAAAAFAAgAKAACAAAAAAAuAAkAKAACAAIAAAA+AAkAKAAAAAIAAAAAAAoAKAAAAAEAAAABAAkAKAABAAEAAAAGAAkAKAABAAEAAAAHAAoAKAADAAEAAAAHAAkAKAACAAAAAAAeAAoAKAAAAAEAAAAfAAkAKAABAAEAAAAgAAkAKAABAAEAAAAhAAkAKAABAAEAAAAiAAkAKAABAAEAAAAjAAkAKAABAAEAAAAkAAkAKAABAAEAAAAlAAkAKAABAAEAAAAmAAkAKAABAAEAAAAnAAkAKAABAAEAAAAoAAkAKAABAAEAAAApAAkAKAABAAEAAAAqAAkAKAABAAEAAAArAAkAKAABAAEAAAAsAAkAKAABAAEAAAAtAAkAKAABAAEAAAA+AAoAKAAAAAIAAAAAAAsAKAACAAIAAAAIAAoAKAABAAEAAAAJAAoAKAABAAEAAAAKAAsAKAADAAEAAAAKAAoAKAACAAAAAAAeAAsAKAAAAAEAAAA+AAsAKAADAAEAAAAAAAwAKAACAAEAAAD//wwAKAADAAAAAAALAAsAKAABAAEAAAAMAAwAKAADAAEAAAAMAAsAKAACAAAAAAAeAAwAKAAAAAEAAAA/AAsAKAABAAEAAABAAAsAKAABAAEAAABBAAsAKAABAAEAAABCAAsAKAABAAEAAABDAAsAKAABAAEAAABEAAsAKAABAAEAAABFAAwAKAAAAAIAAABFAAsAKAACAAAAAAAAAA0AKAAAAAEAAAANAA0AKAADAAEAAAANAAwAKAACAAAAAAAeAA0AKAAAAAEAAABFAA0AKAAAAAIAAAAAAA4AKAAAAAEAAAAOAA4AKAADAAEAAAAOAA0AKAACAAAAAAAeAA4AKAACAAIAAAAkAA4AKAABAAIAAAAlAA4AKAABAAIAAAAmAA4AKAABAAIAAAAnAA4AKAABAAIAAAAoAA4AKAABAAIAAAApAA4AKAABAAIAAAAqAA4AKAABAAIAAAArAA4AKAABAAIAAAAsAA4AKAACAAEAAABFAA4AKAAAAAIAAAAAAA8AKAAAAAEAAAAPAA4AKAABAAEAAAAQAA4AKAABAAEAAAARAA4AKAABAAEAAAASAA4AKAABAAEAAAATAA4AKAABAAEAAAAUAA8A//////////8UAA4AKAACAAAAAAAVAA8A//////////8WAA4AKAABAAEAAAAXAA8A//////////8XAA4AKAACAAAAAAAYAA8A//////////8ZAA4AKAABAAEAAAAaAA4AKAABAAEAAAAbAA4AKAABAAEAAAAcAA4AKAABAAEAAAAdAA4AKAABAAEAAAAjAA8AKAAAAAIAAAAsAA8AKAAAAAEAAABFAA8AKAADAAEAAAAAABAAKAAAAAEAAAAUABAA//////////8VABAA//////////8XABAA//////////8YABAA//////////8jABAAKAAAAAIAAAAtABAAKAACAAEAAAAsABAAKAADAAAAAAA/ABAAKAABAAIAAABAABAAKAABAAIAAABBABAAKAABAAIAAABCABAAKAACAAEAAABGAA8AKAABAAEAAABHABAAKAAAAAIAAABHAA8AKAACAAAAAAAAABEAKAAAAAEAAAAUABEA//////////8VABEA//////////8XABEA//////////8YABEA//////////8jABEAKAAAAAIAAAAtABEAKAAAAAEAAAA+ABEAKAAAAAIAAABCABEAKAAAAAEAAABHABEAKAAAAAIAAAAAABIAKAAAAAEAAAAUABIA//////////8VABIA//////////8XABIA//////////8YABIA//////////8jABIAKAAAAAIAAAAuABIAKAACAAEAAAAtABIAKAADAAAAAAA+ABIAKAABAAAAAABCABIAKAAAAAEAAABHABIAKAAAAAIAAAABABMAKAACAAEAAAAAABMAKAADAAAAAAAPABMAKAABAAIAAAAQABMAKAABAAIAAAARABMAKAABAAIAAAASABMAKAABAAIAAAATABMAKAABAAIAAAAUABMA//////////8WABMAKAABAAIAAAAVABMA//////////8XABMA//////////8ZABMAKAABAAIAAAAYABMA//////////8aABMAKAACAAEAAAAeABMAKAABAAIAAAAfABMAKAABAAIAAAAgABMAKAABAAIAAAAhABMAKAABAAIAAAAiABMAKAABAAIAAAAjABMAKAABAAAAAAAuABMAKAAAAAEAAAA9ABMAKAAAAAIAAABCABMAKAAAAAEAAABHABMAKAAAAAIAAAACABQAKAACAAEAAAABABQAKAADAAAAAAAOABQAKAABAAAAAAAaABQAKAAAAAEAAAAdABQAKAAAAAIAAAAvABQAKAABAAIAAAAuABQAKAADAAAAAAAwABQAKAACAAEAAAA8ABQAKAABAAIAAAA9ABQAKAABAAAAAABCABQAKAAAAAEAAABHABQAKAAAAAIAAAACABUAKAAAAAEAAAANABUAKAABAAAAAAAaABUAKAAAAAEAAAAdABUAKAAAAAIAAAAxABUAKAACAAEAAAAwABUAKAADAAAAAAA7ABUAKAABAAAAAABCABUAKAAAAAEAAABHABUAKAAAAAIAAAACABYAKAAAAAEAAAALABYAKAABAAIAAAAMABYAKAABAAAAAAAaABYAKAAAAAEAAAAdABYAKAAAAAIAAAAyABYAKAABAAIAAAAxABYAKAADAAAAAAAzABYAKAABAAIAAAA0ABYAKAABAAIAAAA1ABYAKAACAAEAAAA3ABYAKAABAAIAAAA4ABYAKAABAAIAAAA5ABYAKAABAAIAAAA6ABYAKAABAAAAAABDABYAKAABAAIAAABCABYAKAADAAAAAABEABYAKAABAAIAAABFABYAKAABAAIAAABGABYAKAABAAIAAABHABYAKAABAAAAAAADABcAKAABAAIAAAACABcAKAADAAAAAAAEABcAKAABAAIAAAAFABcAKAABAAIAAAAGABcAKAABAAIAAAAHABcAKAABAAIAAAAIABcAKAABAAIAAAAJABcAKAABAAIAAAAKABcAKAABAAAAAAAaABcAKAAAAAEAAAAdABcAKAAAAAIAAAA2ABcAKAABAAAAAAA1ABcAKAADAAAAAAAaABgAKAAAAAEAAAAdABgAKAAAAAIAAAAaABkAKAACAAIAAAAdABkAKAADAAEAAAAZABoAKAACAAIAAAAeABkAKAABAAEAAAAfABoAKAAAAAIAAAAfABkAKAACAAAAAAAYABsAKAAAAAEAAAAfABsAKAAAAAIAAAAYABwAKAAAAAEAAAAfABwAKAAAAAIAAAAZAB0AKAACAAEAAAAYAB0AKAADAAAAAAAfAB0AKAAAAAIAAAAaAB4AKAACAAEAAAAZAB4AKAADAAAAAAAeAB4AKAABAAIAAAAfAB4AKAABAAAAAAAbAB8AKAABAAIAAAAaAB8AKAADAAAAAAAcAB8AKAABAAIAAAAdAB8AKAABAAAAAAA3AAMAKAAAAAAAAAA1AAQAKAAAAAAAAAAxAAUAKAAAAAAAAAAwAAYAKAAAAAAAAAAuAAcAKAAAAAAAAAACAAgAKAAAAAAAAAAAAAkAKAAAAAAAAAAeAAkAKAAAAAAAAAD//wsAKAAAAAAAAAAVAA4AKAAAAAAAAAAYAA4AKAAAAAAAAAAZABkAKAAAAAAAAAAYABoAKAAAAAAAAAA+AAcAKAADAAIAAAAjAA4AKAADAAIAAAA+ABAAKAADAAIAAAA9ABIAKAADAAIAAAAOABMAKAADAAIAAAAdABMAKAADAAIAAAANABQAKAADAAIAAAA7ABQAKAADAAIAAAAMABUAKAADAAIAAAA6ABUAKAADAAIAAAAKABYAKAADAAIAAAA2ABYAKAADAAIAAAAdAB4AKAADAAIAAAAUABQAKAAAAAAAAAAVABQAKAAAAAAAAAAXABQAKAAAAAAAAAAYABQAKAAAAAAAAAAyAAoAKAABAAEAAAAzAAoAKAACAAIAAAA5ABIAKAABAAEAAAA6ABIAKAACAAIAAAA=")
+
+[node name="X21_Y15" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(112, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y16" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(96, 304)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y17" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(80, 312)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y18" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(64, 320)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y19" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(48, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y15" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(160, 320)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y16" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(144, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y17" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(128, 336)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y18" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(112, 344)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y19" type="CollisionPolygon2D" parent="Background/ObstacleLayer/StaticBody2D"]
+position = Vector2(96, 352)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X55_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(832, 480)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X56_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(864, 480)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X57_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(880, 488)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X58_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(896, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X59_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 504)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X60_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 512)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X61_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 520)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X53_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(784, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X54_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(816, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X61_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 528)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 552)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X62_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 536)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(960, 544)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X49_Y6" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(704, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X50_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(736, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X51_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(752, 456)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X52_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(768, 464)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X48_Y7" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(672, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(896, 576)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X64_Y7" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 576)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X64_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 584)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y6" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 560)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X64_Y6" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 568)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(624, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X47_Y7" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(656, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-96, 96)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X3_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 96)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X4_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-48, 104)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X5_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-32, 112)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X6_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 120)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(608, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(880, 584)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-144, 88)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X1_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-112, 88)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X6_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-32, 128)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X7_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 136)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X8_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(0, 144)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(336, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X31_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(368, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(384, 336)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X33_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(400, 344)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X34_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(416, 352)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X35_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 360)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 368)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X37_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(464, 376)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X38_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(480, 384)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X39_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(496, 392)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X40_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(512, 400)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X41_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(528, 408)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X42_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(544, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X43_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(560, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X44_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(576, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X45_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(592, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(864, 592)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-160, 96)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X8_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 152)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X9_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(0, 160)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X10_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(16, 168)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X11_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 176)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(320, 336)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X-1_Y12" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-192, 96)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X-1_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-208, 104)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X11_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(16, 184)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X12_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 192)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X13_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 200)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y12" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(304, 344)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(848, 600)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X64_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(864, 608)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X65_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(880, 616)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(896, 624)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X67_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 632)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X68_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 640)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y12" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X69_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(944, 648)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(960, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-192, 112)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X13_Y12" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 208)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X14_Y12" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 216)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(288, 352)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 672)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-208, 120)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X14_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 224)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X15_Y13" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 232)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(272, 360)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(352, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X37_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(368, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X38_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(384, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X39_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(400, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X40_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(416, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X41_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 456)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X42_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 464)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X43_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(464, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 680)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-224, 128)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X15_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 240)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X16_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 248)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X17_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(64, 256)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X18_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(80, 264)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X19_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(96, 272)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X20_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(112, 280)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(128, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X22_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(144, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X23_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(160, 304)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(176, 312)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(192, 320)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(208, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X27_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(224, 336)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X28_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(240, 344)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X29_Y14" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(256, 352)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X44_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(480, 480)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y16" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-240, 136)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y16" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(336, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X44_Y16" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(464, 488)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X44_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(752, 648)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X64_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(768, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X65_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(784, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(896, 688)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y16" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 712)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X71_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(912, 696)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y15" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(928, 704)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-256, 144)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(320, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X45_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(464, 504)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(800, 672)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y17" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(896, 720)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-272, 152)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(304, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X45_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 512)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X45_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 520)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X62_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(704, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(736, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X63_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(720, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(784, 680)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(880, 728)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-288, 160)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-304, 168)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X15_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X16_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-48, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X17_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-32, 304)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X18_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 312)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X19_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(0, 320)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X22_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 344)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(96, 368)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(176, 408)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X31_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(192, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(208, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X33_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(224, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X34_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(240, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X35_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(256, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(288, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X36_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(272, 456)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 528)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(768, 688)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y19" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(864, 736)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X1_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-288, 176)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X1_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-304, 184)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X14_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-96, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X15_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-80, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(112, 376)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X47_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 552)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 536)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(416, 544)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X60_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(640, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X61_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(656, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X62_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(688, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X62_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(672, 672)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(752, 696)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(848, 744)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-288, 192)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X13_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-128, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X14_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-112, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(96, 384)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(160, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X48_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 560)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X48_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 568)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X59_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(608, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X60_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(624, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(736, 704)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y21" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(832, 752)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-304, 200)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X11_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-176, 280)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X12_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-160, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X13_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-144, 296)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(80, 392)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(144, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X50_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 592)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X49_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(448, 576)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X49_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(432, 584)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X51_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(464, 600)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X52_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(480, 608)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X55_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(528, 632)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X56_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(544, 640)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X57_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(560, 648)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X58_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(576, 656)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X59_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(592, 664)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X67_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(720, 728)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(720, 712)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X66_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(704, 720)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X68_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(736, 736)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X69_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(752, 744)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X70_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(768, 752)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X71_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(784, 760)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y22" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(816, 760)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X72_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(800, 768)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X3_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-320, 224)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-320, 208)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-336, 216)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X4_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-304, 232)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X5_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-288, 240)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X6_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-272, 248)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X7_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-256, 256)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X8_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-240, 264)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X9_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-224, 272)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X10_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-208, 280)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X11_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-192, 288)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(64, 400)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(128, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X54_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(496, 632)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X55_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(512, 640)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X53_Y23" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(496, 616)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X53_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(480, 624)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 408)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y24" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(112, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y25" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y26" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(0, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y25" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(96, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y26" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(112, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X31_Y25" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(112, 456)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y25" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(128, 464)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y27" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-32, 416)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y27" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(96, 480)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y28" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-48, 424)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y28" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(80, 488)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y29" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y30" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-80, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y29" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(64, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y30" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 448)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y31" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-80, 456)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y31" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(0, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X31_Y31" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(16, 504)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y30" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(48, 504)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X32_Y31" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 512)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X27_Y32" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 480)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y31" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-64, 464)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X26_Y32" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-80, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X28_Y32" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-48, 488)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X29_Y32" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-32, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y32" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 504)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X55_Y3" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(848, 472)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X53_Y4" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(800, 464)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X49_Y5" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(720, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X48_Y6" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(688, 440)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X46_Y7" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(640, 432)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X2_Y8" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-80, 88)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X0_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-128, 80)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X30_Y9" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(352, 320)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X-1_Y11" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-176, 88)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X25_Y25" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(16, 408)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y26" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(-16, 408)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X20_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(16, 328)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X21_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(32, 336)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X23_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(64, 352)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X24_Y20" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(80, 360)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X50_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(656, 488)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X51_Y10" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(672, 496)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X57_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(640, 608)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="X58_Y18" type="CollisionPolygon2D" parent="WallLayer_Ysorted/StaticBody2D"]
+position = Vector2(656, 616)
+polygon = PackedVector2Array(-16, 0, 0, 8, 16, 0, 0, -8)
+
+[node name="BlockWall1" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(496, 400)
+section = NodePath("../../EnemyManager/Section2")
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(40, 10)
+
+[node name="BlockWall2" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(480, 408)
+section = NodePath("../../EnemyManager/Section2")
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(40, 11)
+
+[node name="BlockWall3" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(464, 416)
+section = NodePath("../../EnemyManager/Section2")
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(40, 12)
+
+[node name="BlockWall4" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(864, 616)
+section = NodePath("../../EnemyManager/Section2")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(65, 12)
+
+[node name="BlockWall5" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(448, 424)
+section = NodePath("../../EnemyManager/Section2")
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(40, 13)
+
+[node name="BlockWall6" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(848, 624)
+section = NodePath("../../EnemyManager/Section2")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(65, 13)
+
+[node name="BlockWall7" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(432, 432)
+section = NodePath("../../EnemyManager/Section2")
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(40, 14)
+
+[node name="BlockWall8" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(832, 632)
+section = NodePath("../../EnemyManager/Section2")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(65, 14)
+
+[node name="BlockWall9" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(48, 256)
+section = NodePath("../../EnemyManager/Section1")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(17, 15)
+
+[node name="BlockWall10" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(816, 640)
+section = NodePath("../../EnemyManager/Section2")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(65, 15)
+
+[node name="BlockWall11" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(32, 264)
+section = NodePath("../../EnemyManager/Section1")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(17, 16)
+
+[node name="BlockWall12" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(800, 648)
+section = NodePath("../../EnemyManager/Section2")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(65, 16)
+
+[node name="BlockWall13" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(16, 272)
+section = NodePath("../../EnemyManager/Section1")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(17, 17)
+
+[node name="BlockWall14" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(0, 280)
+section = NodePath("../../EnemyManager/Section1")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(17, 18)
+
+[node name="BlockWall15" parent="WallLayer_Ysorted" node_paths=PackedStringArray("section") instance=ExtResource("2_block_wall")]
+position = Vector2(-16, 288)
+section = NodePath("../../EnemyManager/Section1")
+mode = 1
+metadata/generated_by_scene_tile = true
+metadata/source_cell = Vector2i(17, 19)
+
+[node name="Spawn_S2_1" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(688, 456)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="Spawn_S2_2" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(848, 536)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="Trigger_X43_Y10" type="CollisionPolygon2D" parent="ArenaSection1Entry"]
+position = Vector2(544, 432)
+polygon = PackedVector2Array(0, -8, 16, 0, 0, 8, -16, 0)
+
+[node name="Trigger_X43_Y11" type="CollisionPolygon2D" parent="ArenaSection1Entry"]
+position = Vector2(528, 440)
+polygon = PackedVector2Array(0, -8, 16, 0, 0, 8, -16, 0)
+
+[node name="Trigger_X43_Y12" type="CollisionPolygon2D" parent="ArenaSection1Entry"]
+position = Vector2(512, 448)
+polygon = PackedVector2Array(0, -8, 16, 0, 0, 8, -16, 0)
+
+[node name="Trigger_X43_Y13" type="CollisionPolygon2D" parent="ArenaSection1Entry"]
+position = Vector2(496, 456)
+polygon = PackedVector2Array(0, -8, 16, 0, 0, 8, -16, 0)
+
+[node name="Spawn_S2_3" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(784, 600)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="Trigger_X43_Y14" type="CollisionPolygon2D" parent="ArenaSection1Entry"]
+position = Vector2(480, 464)
+polygon = PackedVector2Array(0, -8, 16, 0, 0, 8, -16, 0)
+
+[node name="Spawn_S2_4" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(656, 552)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="Spawn_S1_1" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(-48, 232)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section1")
+max_simultaneous = 6
+
+[node name="PlayerSpawner" parent="."]
+position = Vector2(-160, 192)
+
+[node name="TutorialHint1" parent="Behind" instance=ExtResource("5_tutorial_hin")]
+position = Vector2(48, 296)
+text = "A pit! Walk up to the edge, then dash across with {action_2}"
+radius = 1
+
+[node name="TutorialHint2" parent="Behind" instance=ExtResource("5_tutorial_hin")]
+position = Vector2(112, 328)
+text = "Once more - dash over the second pit with {action_2}"
+radius = 1
+
+[node name="Spawn_S2_5" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(480, 560)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="Stairs" parent="Behind" instance=ExtResource("3_door")]
+position = Vector2(800, 720)
+tag = "t00_t01"
+connect_tag = "t01_t00"
+scene_path = "res://game/scenes/room_T01.tscn"
+
+[node name="Portal" parent="Behind" instance=ExtResource("6_portal")]
+position = Vector2(-256, 208)
+tag = "t00_t01p"
+connect_tag = "t01_t00p"
+scene_path = "res://game/scenes/room_T01.tscn"
+open_when_cleared = &"room_T01"
+destination_name = "Proving Pit"
+
+[node name="TutorialHint3" parent="Behind" instance=ExtResource("5_tutorial_hin")]
+position = Vector2(128, 400)
+text = "A gun lies past these boulders. Bomb them with {ability_1} - three blasts"
+radius = 2
+
+[node name="Spawn_S2_6" type="Marker2D" parent="EnemySpawnPoints" node_paths=PackedStringArray("section")]
+position = Vector2(608, 640)
+script = ExtResource("4_SpawnPoint")
+section = NodePath("../../EnemyManager/Section2")
+max_simultaneous = 6
+
+[node name="BoulderGate1" parent="WallLayer_Ysorted" instance=ExtResource("7_boulder_gate")]
+position = Vector2(80, 408)
+
+[node name="BoulderGate2" parent="WallLayer_Ysorted" instance=ExtResource("7_boulder_gate")]
+position = Vector2(96, 416)
+
+[node name="BoulderGate3" parent="WallLayer_Ysorted" instance=ExtResource("7_boulder_gate")]
+position = Vector2(112, 424)
+
+[node name="TutorialHint4" parent="Behind" instance=ExtResource("5_tutorial_hin")]
+position = Vector2(64, 464)
+text = "Walk over the gun to take it, then shoot with {action_1}"
+radius = 1
+
+[node name="Section1" parent="EnemyManager"]
+waves = Array[ExtResource("8_SpawnWaveLis")]([SubResource("Resource_1")])
+
+[node name="Section2" parent="EnemyManager" node_paths=PackedStringArray("requires")]
+waves = Array[ExtResource("8_SpawnWaveLis")]([SubResource("Resource_2"), SubResource("Resource_3")])
+spawn_density = 2.0
+requires = NodePath("../Section1")
+
+[node name="FreshStart" type="Node" parent="."]
+script = ExtResource("19_FreshStart")
+player_reference = ExtResource("20_player_refer")
+scene_transition_resource = ExtResource("21_scene_transi")
+campaign_resource = ExtResource("22_campaign_res")
+run_resources = Array[Resource]([ExtResource("12_score_resour"), ExtResource("13_meat_resourc"), ExtResource("14_slime_resour"), ExtResource("15_weapon_upgra"), ExtResource("16_weapon_inven"), ExtResource("17_inventory_gr"), ExtResource("18_room_state_r")])
+
+[node name="StartingWeapon" type="Node2D" parent="." node_paths=PackedStringArray("exit_nodes", "position_nodes")]
+script = ExtResource("23_StartingWeap")
+exit_nodes = [NodePath("../Behind/Stairs")]
+position_nodes = [NodePath("WeaponSpot1")]
+weapon_database = ExtResource("24_weapon_datab")
+weapon_pickup_instance_resource = ExtResource("25_item_pickup_")
+scene_transition_resource = ExtResource("21_scene_transi")
+allowed_weapons = PackedStringArray("Gun", "Shotgun", "Assault Riffle")
+
+[node name="WeaponSpot1" type="Marker2D" parent="StartingWeapon"]
+position = Vector2(16, 456)
+
+[node name="RoomController" type="Node" parent="." node_paths=PackedStringArray("arena_entry")]
+script = ExtResource("26_RoomControll")
+room_id = &"room_T00"
+room_state_resource = ExtResource("18_room_state_r")
+room_cleared_resource = ExtResource("27_room_cleared")
+fight_mode_resource = ExtResource("28_fight_mode_r")
+remaining_wave_count_resource = ExtResource("29_remaining_wa")
+arena_entry = NodePath("../ArenaEntry")
+
+[node name="GameHudOverlay" parent="." instance=ExtResource("30_game_hud_ove")]
+
+[node name="TutorialDirector" type="Node" parent="." node_paths=PackedStringArray("enemy_manager")]
+script = ExtResource("31_TutorialDire")
+room_key = "T00"
+campaign_resource = ExtResource("22_campaign_res")
+room_state_resource = ExtResource("18_room_state_r")
+enemy_manager = NodePath("../EnemyManager")
+
+[editable path="EnemyManager"]

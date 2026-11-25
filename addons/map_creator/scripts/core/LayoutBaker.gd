@@ -293,7 +293,12 @@ func _bake_scene(out:SceneText, item:MapCatalogItem, entity:LayoutEntity, pos:St
 		out.node(item.node_name, item.parent_path, _props, "", item.node_type)
 		return
 	var _name:String = item.node_name
-	if _name.is_empty():
+	if !_name.is_empty():
+		# a fixed name placed twice (two mission stairs) numbers the later ones
+		counts[_name] = counts.get(_name, 0) + 1
+		if counts[_name] > 1:
+			_name = "%s%d" % [_name, counts[_name]]
+	else:
 		var _base:String = (load(item.scene_path) as PackedScene).get_state().get_node_name(0)
 		counts[_base] = counts.get(_base, 0) + 1
 		_name = "%s%d" % [_base, counts[_base]]

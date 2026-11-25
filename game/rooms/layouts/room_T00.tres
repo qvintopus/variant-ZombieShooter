@@ -1,0 +1,1131 @@
+[gd_resource type="Resource" script_class="RoomLayoutResource" format=3]
+
+[ext_resource type="Script" path="res://addons/map_creator/scripts/data/LayoutEntity.gd" id="1_fouvr"]
+[ext_resource type="Script" path="res://addons/map_creator/scripts/data/RoomLayoutResource.gd" id="2_kkbrn"]
+
+[sub_resource type="Resource" id="Resource_rdhe7"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(49, 7)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_16hp4"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(59, 7)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_vk8hc"]
+script = ExtResource("1_fouvr")
+item_id = &"barrier"
+cell = Vector2i(40, 10)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_g4i8f"]
+script = ExtResource("1_fouvr")
+item_id = &"trigger"
+cell = Vector2i(43, 10)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_4s8ph"]
+script = ExtResource("1_fouvr")
+item_id = &"barrier"
+cell = Vector2i(40, 11)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_cadqh"]
+script = ExtResource("1_fouvr")
+item_id = &"trigger"
+cell = Vector2i(43, 11)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_e3iih"]
+script = ExtResource("1_fouvr")
+item_id = &"barrier"
+cell = Vector2i(40, 12)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_gw23r"]
+script = ExtResource("1_fouvr")
+item_id = &"trigger"
+cell = Vector2i(43, 12)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_bl7ji"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(65, 12)
+props = {
+"mode": 1,
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_vndvr"]
+script = ExtResource("1_fouvr")
+item_id = &"barrier"
+cell = Vector2i(40, 13)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_g32jo"]
+script = ExtResource("1_fouvr")
+item_id = &"trigger"
+cell = Vector2i(43, 13)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_nemgt"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(61, 13)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_72t2u"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(65, 13)
+props = {
+"mode": 1,
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_1pyr3"]
+script = ExtResource("1_fouvr")
+item_id = &"barrier"
+cell = Vector2i(40, 14)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_crhn6"]
+script = ExtResource("1_fouvr")
+item_id = &"trigger"
+cell = Vector2i(43, 14)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_6hprp"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(54, 14)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_3r1qj"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(65, 14)
+props = {
+"mode": 1,
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_a3sfd"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(17, 15)
+props = {
+"mode": 1,
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_0qafn"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(65, 15)
+props = {
+"mode": 1,
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_7w45p"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(12, 16)
+props = {
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_g5ukb"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(17, 16)
+props = {
+"mode": 1,
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_jnxjx"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(65, 16)
+props = {
+"mode": 1,
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_4bu5c"]
+script = ExtResource("1_fouvr")
+item_id = &"player_spawn"
+cell = Vector2i(6, 17)
+
+[sub_resource type="Resource" id="Resource_tuyav"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(17, 17)
+props = {
+"mode": 1,
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_rvgif"]
+script = ExtResource("1_fouvr")
+item_id = &"tutorial_hint"
+cell = Vector2i(19, 17)
+props = {
+"radius": 1,
+"text": "A pit! Walk up to the edge, then dash across with {action_2}"
+}
+
+[sub_resource type="Resource" id="Resource_spccl"]
+script = ExtResource("1_fouvr")
+item_id = &"tutorial_hint"
+cell = Vector2i(23, 17)
+props = {
+"radius": 1,
+"text": "Once more - dash over the second pit with {action_2}"
+}
+
+[sub_resource type="Resource" id="Resource_eo2is"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(17, 18)
+props = {
+"mode": 1,
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_wxnx0"]
+script = ExtResource("1_fouvr")
+item_id = &"gate"
+cell = Vector2i(17, 19)
+props = {
+"mode": 1,
+"section": 1
+}
+
+[sub_resource type="Resource" id="Resource_2h145"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(49, 20)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_4vf7j"]
+script = ExtResource("1_fouvr")
+item_id = &"door"
+cell = Vector2i(69, 20)
+props = {
+"connect_tag": "t01_t00",
+"room": "room_T01",
+"tag": "t00_t01"
+}
+
+[sub_resource type="Resource" id="Resource_57id5"]
+script = ExtResource("1_fouvr")
+item_id = &"portal"
+cell = Vector2i(4, 21)
+props = {
+"connect_tag": "t01_t00p",
+"room": "room_T01",
+"tag": "t00_t01p",
+"waits_for": "room_T01"
+}
+
+[sub_resource type="Resource" id="Resource_n7uap"]
+script = ExtResource("1_fouvr")
+item_id = &"tutorial_hint"
+cell = Vector2i(28, 21)
+props = {
+"radius": 2,
+"text": "A gun lies past these boulders. Bomb them with {ability_1} - three blasts"
+}
+
+[sub_resource type="Resource" id="Resource_0or0g"]
+script = ExtResource("1_fouvr")
+item_id = &"spawn"
+cell = Vector2i(58, 21)
+props = {
+"section": 2
+}
+
+[sub_resource type="Resource" id="Resource_5fvpi"]
+script = ExtResource("1_fouvr")
+item_id = &"boulder"
+cell = Vector2i(27, 23)
+
+[sub_resource type="Resource" id="Resource_ax07k"]
+script = ExtResource("1_fouvr")
+item_id = &"boulder"
+cell = Vector2i(28, 23)
+
+[sub_resource type="Resource" id="Resource_dnopx"]
+script = ExtResource("1_fouvr")
+item_id = &"boulder"
+cell = Vector2i(29, 23)
+
+[sub_resource type="Resource" id="Resource_x1elv"]
+script = ExtResource("1_fouvr")
+item_id = &"tutorial_hint"
+cell = Vector2i(30, 27)
+props = {
+"radius": 1,
+"text": "Walk over the gun to take it, then shoot with {action_1}"
+}
+
+[sub_resource type="Resource" id="Resource_46tp2"]
+script = ExtResource("1_fouvr")
+item_id = &"weapon_spot"
+cell = Vector2i(28, 28)
+
+[resource]
+script = ExtResource("2_kkbrn")
+key = "T00"
+display_name = "Training Grounds"
+campaign = &"tutorial"
+look = "sandstone"
+start = true
+sections = Array[Dictionary]([{
+"waves": [{
+"count": 1,
+"enemies": ["zombie_crawler"]
+}]
+}, {
+"spawn_density": 2,
+"waves": [{
+"count": 8,
+"enemies": ["zombie", "zombie_crawler"]
+}, {
+"count": 8,
+"enemies": ["zombie", "zombie_crawler"]
+}]
+}])
+floor = Dictionary[Vector2i, Vector3i]({
+Vector2i(0, 12): Vector3i(40, 0, 3),
+Vector2i(1, 10): Vector3i(40, 0, 3),
+Vector2i(1, 11): Vector3i(40, 0, 3),
+Vector2i(1, 12): Vector3i(40, 0, 3),
+Vector2i(1, 13): Vector3i(40, 0, 3),
+Vector2i(1, 14): Vector3i(40, 0, 3),
+Vector2i(1, 15): Vector3i(40, 0, 3),
+Vector2i(1, 16): Vector3i(40, 0, 3),
+Vector2i(1, 17): Vector3i(40, 0, 3),
+Vector2i(1, 18): Vector3i(40, 0, 3),
+Vector2i(1, 19): Vector3i(40, 0, 3),
+Vector2i(2, 10): Vector3i(40, 0, 3),
+Vector2i(2, 11): Vector3i(40, 0, 3),
+Vector2i(2, 12): Vector3i(40, 0, 3),
+Vector2i(2, 13): Vector3i(40, 0, 3),
+Vector2i(2, 14): Vector3i(40, 0, 3),
+Vector2i(2, 15): Vector3i(40, 0, 3),
+Vector2i(2, 16): Vector3i(40, 0, 3),
+Vector2i(2, 17): Vector3i(40, 0, 3),
+Vector2i(2, 18): Vector3i(40, 0, 3),
+Vector2i(2, 19): Vector3i(40, 0, 3),
+Vector2i(2, 20): Vector3i(40, 0, 3),
+Vector2i(3, 9): Vector3i(40, 0, 3),
+Vector2i(3, 10): Vector3i(40, 0, 3),
+Vector2i(3, 11): Vector3i(40, 0, 3),
+Vector2i(3, 12): Vector3i(40, 0, 3),
+Vector2i(3, 13): Vector3i(40, 0, 3),
+Vector2i(3, 14): Vector3i(40, 0, 3),
+Vector2i(3, 15): Vector3i(40, 0, 3),
+Vector2i(3, 16): Vector3i(40, 0, 3),
+Vector2i(3, 17): Vector3i(40, 0, 3),
+Vector2i(3, 18): Vector3i(40, 0, 3),
+Vector2i(3, 19): Vector3i(40, 0, 3),
+Vector2i(3, 20): Vector3i(40, 0, 3),
+Vector2i(3, 21): Vector3i(40, 0, 3),
+Vector2i(3, 22): Vector3i(40, 0, 3),
+Vector2i(3, 23): Vector3i(40, 0, 3),
+Vector2i(4, 9): Vector3i(40, 0, 3),
+Vector2i(4, 10): Vector3i(40, 0, 3),
+Vector2i(4, 11): Vector3i(40, 0, 3),
+Vector2i(4, 12): Vector3i(40, 0, 3),
+Vector2i(4, 13): Vector3i(40, 0, 3),
+Vector2i(4, 14): Vector3i(40, 0, 3),
+Vector2i(4, 15): Vector3i(40, 0, 3),
+Vector2i(4, 16): Vector3i(40, 0, 3),
+Vector2i(4, 17): Vector3i(40, 0, 3),
+Vector2i(4, 18): Vector3i(40, 0, 3),
+Vector2i(4, 19): Vector3i(40, 0, 3),
+Vector2i(4, 20): Vector3i(40, 0, 3),
+Vector2i(4, 21): Vector3i(40, 0, 3),
+Vector2i(4, 22): Vector3i(40, 0, 3),
+Vector2i(4, 23): Vector3i(40, 0, 3),
+Vector2i(5, 9): Vector3i(40, 0, 3),
+Vector2i(5, 10): Vector3i(40, 0, 3),
+Vector2i(5, 11): Vector3i(40, 0, 3),
+Vector2i(5, 12): Vector3i(40, 0, 3),
+Vector2i(5, 13): Vector3i(40, 0, 3),
+Vector2i(5, 14): Vector3i(40, 0, 3),
+Vector2i(5, 15): Vector3i(40, 0, 3),
+Vector2i(5, 16): Vector3i(40, 0, 3),
+Vector2i(5, 17): Vector3i(40, 0, 3),
+Vector2i(5, 18): Vector3i(40, 0, 3),
+Vector2i(5, 19): Vector3i(40, 0, 3),
+Vector2i(5, 20): Vector3i(40, 0, 3),
+Vector2i(5, 21): Vector3i(40, 0, 3),
+Vector2i(5, 22): Vector3i(40, 0, 3),
+Vector2i(5, 23): Vector3i(40, 0, 3),
+Vector2i(6, 10): Vector3i(40, 0, 3),
+Vector2i(6, 11): Vector3i(40, 0, 3),
+Vector2i(6, 12): Vector3i(40, 0, 3),
+Vector2i(6, 13): Vector3i(40, 0, 3),
+Vector2i(6, 14): Vector3i(40, 0, 3),
+Vector2i(6, 15): Vector3i(40, 0, 3),
+Vector2i(6, 16): Vector3i(40, 0, 3),
+Vector2i(6, 17): Vector3i(40, 0, 3),
+Vector2i(6, 18): Vector3i(40, 0, 3),
+Vector2i(6, 19): Vector3i(40, 0, 3),
+Vector2i(6, 20): Vector3i(40, 0, 3),
+Vector2i(6, 21): Vector3i(40, 0, 3),
+Vector2i(6, 22): Vector3i(40, 0, 3),
+Vector2i(6, 23): Vector3i(40, 0, 3),
+Vector2i(7, 10): Vector3i(40, 0, 3),
+Vector2i(7, 11): Vector3i(40, 0, 3),
+Vector2i(7, 12): Vector3i(40, 0, 3),
+Vector2i(7, 13): Vector3i(40, 0, 3),
+Vector2i(7, 14): Vector3i(40, 0, 3),
+Vector2i(7, 15): Vector3i(40, 0, 3),
+Vector2i(7, 16): Vector3i(40, 0, 3),
+Vector2i(7, 17): Vector3i(40, 0, 3),
+Vector2i(7, 18): Vector3i(40, 0, 3),
+Vector2i(7, 19): Vector3i(40, 0, 3),
+Vector2i(7, 20): Vector3i(40, 0, 3),
+Vector2i(7, 21): Vector3i(40, 0, 3),
+Vector2i(7, 22): Vector3i(40, 0, 3),
+Vector2i(7, 23): Vector3i(40, 0, 3),
+Vector2i(8, 11): Vector3i(40, 0, 3),
+Vector2i(8, 12): Vector3i(40, 0, 3),
+Vector2i(8, 13): Vector3i(40, 0, 3),
+Vector2i(8, 14): Vector3i(40, 0, 3),
+Vector2i(8, 15): Vector3i(40, 0, 3),
+Vector2i(8, 16): Vector3i(40, 0, 3),
+Vector2i(8, 17): Vector3i(40, 0, 3),
+Vector2i(8, 18): Vector3i(40, 0, 3),
+Vector2i(8, 19): Vector3i(40, 0, 3),
+Vector2i(8, 20): Vector3i(40, 0, 3),
+Vector2i(8, 21): Vector3i(40, 0, 3),
+Vector2i(8, 22): Vector3i(40, 0, 3),
+Vector2i(8, 23): Vector3i(40, 0, 3),
+Vector2i(9, 11): Vector3i(40, 0, 3),
+Vector2i(9, 12): Vector3i(40, 0, 3),
+Vector2i(9, 13): Vector3i(40, 0, 3),
+Vector2i(9, 14): Vector3i(40, 0, 3),
+Vector2i(9, 15): Vector3i(40, 0, 3),
+Vector2i(9, 16): Vector3i(40, 0, 3),
+Vector2i(9, 17): Vector3i(40, 0, 3),
+Vector2i(9, 18): Vector3i(40, 0, 3),
+Vector2i(9, 19): Vector3i(40, 0, 3),
+Vector2i(9, 20): Vector3i(40, 0, 3),
+Vector2i(9, 21): Vector3i(40, 0, 3),
+Vector2i(9, 22): Vector3i(40, 0, 3),
+Vector2i(9, 23): Vector3i(40, 0, 3),
+Vector2i(10, 11): Vector3i(40, 0, 3),
+Vector2i(10, 12): Vector3i(40, 0, 3),
+Vector2i(10, 13): Vector3i(40, 0, 3),
+Vector2i(10, 14): Vector3i(40, 0, 3),
+Vector2i(10, 15): Vector3i(40, 0, 3),
+Vector2i(10, 16): Vector3i(40, 0, 3),
+Vector2i(10, 17): Vector3i(40, 0, 3),
+Vector2i(10, 18): Vector3i(40, 0, 3),
+Vector2i(10, 19): Vector3i(40, 0, 3),
+Vector2i(10, 20): Vector3i(40, 0, 3),
+Vector2i(10, 21): Vector3i(40, 0, 3),
+Vector2i(10, 22): Vector3i(40, 0, 3),
+Vector2i(10, 23): Vector3i(40, 0, 3),
+Vector2i(11, 12): Vector3i(40, 0, 3),
+Vector2i(11, 13): Vector3i(40, 0, 3),
+Vector2i(11, 14): Vector3i(40, 0, 3),
+Vector2i(11, 15): Vector3i(40, 0, 3),
+Vector2i(11, 16): Vector3i(40, 0, 3),
+Vector2i(11, 17): Vector3i(40, 0, 3),
+Vector2i(11, 18): Vector3i(40, 0, 3),
+Vector2i(11, 19): Vector3i(40, 0, 3),
+Vector2i(11, 20): Vector3i(40, 0, 3),
+Vector2i(11, 21): Vector3i(40, 0, 3),
+Vector2i(11, 22): Vector3i(40, 0, 3),
+Vector2i(12, 12): Vector3i(40, 0, 3),
+Vector2i(12, 13): Vector3i(40, 0, 3),
+Vector2i(12, 14): Vector3i(40, 0, 3),
+Vector2i(12, 15): Vector3i(40, 0, 3),
+Vector2i(12, 16): Vector3i(40, 0, 3),
+Vector2i(12, 17): Vector3i(40, 0, 3),
+Vector2i(12, 18): Vector3i(40, 0, 3),
+Vector2i(12, 19): Vector3i(40, 0, 3),
+Vector2i(12, 20): Vector3i(40, 0, 3),
+Vector2i(12, 21): Vector3i(40, 0, 3),
+Vector2i(12, 22): Vector3i(40, 0, 3),
+Vector2i(13, 13): Vector3i(40, 0, 3),
+Vector2i(13, 14): Vector3i(40, 0, 3),
+Vector2i(13, 15): Vector3i(40, 0, 3),
+Vector2i(13, 16): Vector3i(40, 0, 3),
+Vector2i(13, 17): Vector3i(40, 0, 3),
+Vector2i(13, 18): Vector3i(40, 0, 3),
+Vector2i(13, 19): Vector3i(40, 0, 3),
+Vector2i(13, 20): Vector3i(40, 0, 3),
+Vector2i(13, 21): Vector3i(40, 0, 3),
+Vector2i(14, 14): Vector3i(40, 0, 3),
+Vector2i(14, 15): Vector3i(40, 0, 3),
+Vector2i(14, 16): Vector3i(40, 0, 3),
+Vector2i(14, 17): Vector3i(40, 0, 3),
+Vector2i(14, 18): Vector3i(40, 0, 3),
+Vector2i(14, 19): Vector3i(40, 0, 3),
+Vector2i(14, 20): Vector3i(40, 0, 3),
+Vector2i(15, 15): Vector3i(40, 0, 3),
+Vector2i(15, 16): Vector3i(40, 0, 3),
+Vector2i(15, 17): Vector3i(40, 0, 3),
+Vector2i(15, 18): Vector3i(40, 0, 3),
+Vector2i(15, 19): Vector3i(40, 0, 3),
+Vector2i(16, 15): Vector3i(40, 0, 3),
+Vector2i(16, 16): Vector3i(40, 0, 3),
+Vector2i(16, 17): Vector3i(40, 0, 3),
+Vector2i(16, 18): Vector3i(40, 0, 3),
+Vector2i(16, 19): Vector3i(40, 0, 3),
+Vector2i(17, 15): Vector3i(40, 0, 3),
+Vector2i(17, 16): Vector3i(40, 0, 3),
+Vector2i(17, 17): Vector3i(40, 0, 3),
+Vector2i(17, 18): Vector3i(40, 0, 3),
+Vector2i(17, 19): Vector3i(40, 0, 3),
+Vector2i(18, 15): Vector3i(40, 0, 3),
+Vector2i(18, 16): Vector3i(40, 0, 3),
+Vector2i(18, 17): Vector3i(40, 0, 3),
+Vector2i(18, 18): Vector3i(40, 0, 3),
+Vector2i(18, 19): Vector3i(40, 0, 3),
+Vector2i(19, 15): Vector3i(40, 0, 3),
+Vector2i(19, 16): Vector3i(40, 0, 3),
+Vector2i(19, 17): Vector3i(40, 0, 3),
+Vector2i(19, 18): Vector3i(40, 0, 3),
+Vector2i(19, 19): Vector3i(40, 0, 3),
+Vector2i(20, 15): Vector3i(40, 0, 3),
+Vector2i(20, 16): Vector3i(40, 0, 3),
+Vector2i(20, 17): Vector3i(40, 0, 3),
+Vector2i(20, 18): Vector3i(40, 0, 3),
+Vector2i(20, 19): Vector3i(40, 0, 3),
+Vector2i(22, 15): Vector3i(40, 0, 3),
+Vector2i(22, 16): Vector3i(40, 0, 3),
+Vector2i(22, 17): Vector3i(40, 0, 3),
+Vector2i(22, 18): Vector3i(40, 0, 3),
+Vector2i(22, 19): Vector3i(40, 0, 3),
+Vector2i(23, 15): Vector3i(40, 0, 3),
+Vector2i(23, 16): Vector3i(40, 0, 3),
+Vector2i(23, 17): Vector3i(40, 0, 3),
+Vector2i(23, 18): Vector3i(40, 0, 3),
+Vector2i(23, 19): Vector3i(40, 0, 3),
+Vector2i(25, 15): Vector3i(40, 0, 3),
+Vector2i(25, 16): Vector3i(40, 0, 3),
+Vector2i(25, 17): Vector3i(40, 0, 3),
+Vector2i(25, 18): Vector3i(40, 0, 3),
+Vector2i(25, 19): Vector3i(40, 0, 3),
+Vector2i(25, 27): Vector3i(40, 0, 3),
+Vector2i(25, 28): Vector3i(40, 0, 3),
+Vector2i(25, 29): Vector3i(40, 0, 3),
+Vector2i(26, 15): Vector3i(40, 0, 3),
+Vector2i(26, 16): Vector3i(40, 0, 3),
+Vector2i(26, 17): Vector3i(40, 0, 3),
+Vector2i(26, 18): Vector3i(40, 0, 3),
+Vector2i(26, 19): Vector3i(40, 0, 3),
+Vector2i(26, 26): Vector3i(40, 0, 3),
+Vector2i(26, 27): Vector3i(40, 0, 3),
+Vector2i(26, 28): Vector3i(40, 0, 3),
+Vector2i(26, 29): Vector3i(40, 0, 3),
+Vector2i(26, 30): Vector3i(40, 0, 3),
+Vector2i(27, 15): Vector3i(40, 0, 3),
+Vector2i(27, 16): Vector3i(40, 0, 3),
+Vector2i(27, 17): Vector3i(40, 0, 3),
+Vector2i(27, 18): Vector3i(40, 0, 3),
+Vector2i(27, 19): Vector3i(40, 0, 3),
+Vector2i(27, 20): Vector3i(40, 0, 3),
+Vector2i(27, 21): Vector3i(40, 0, 3),
+Vector2i(27, 22): Vector3i(40, 0, 3),
+Vector2i(27, 23): Vector3i(40, 0, 3),
+Vector2i(27, 24): Vector3i(40, 0, 3),
+Vector2i(27, 25): Vector3i(40, 0, 3),
+Vector2i(27, 26): Vector3i(40, 0, 3),
+Vector2i(27, 27): Vector3i(40, 0, 3),
+Vector2i(27, 28): Vector3i(40, 0, 3),
+Vector2i(27, 29): Vector3i(40, 0, 3),
+Vector2i(27, 30): Vector3i(40, 0, 3),
+Vector2i(27, 31): Vector3i(40, 0, 3),
+Vector2i(28, 15): Vector3i(40, 0, 3),
+Vector2i(28, 16): Vector3i(40, 0, 3),
+Vector2i(28, 17): Vector3i(40, 0, 3),
+Vector2i(28, 18): Vector3i(40, 0, 3),
+Vector2i(28, 19): Vector3i(40, 0, 3),
+Vector2i(28, 20): Vector3i(40, 0, 3),
+Vector2i(28, 21): Vector3i(40, 0, 3),
+Vector2i(28, 22): Vector3i(40, 0, 3),
+Vector2i(28, 23): Vector3i(40, 0, 3),
+Vector2i(28, 24): Vector3i(40, 0, 3),
+Vector2i(28, 25): Vector3i(40, 0, 3),
+Vector2i(28, 26): Vector3i(40, 0, 3),
+Vector2i(28, 27): Vector3i(40, 0, 3),
+Vector2i(28, 28): Vector3i(40, 0, 3),
+Vector2i(28, 29): Vector3i(40, 0, 3),
+Vector2i(28, 30): Vector3i(40, 0, 3),
+Vector2i(28, 31): Vector3i(40, 0, 3),
+Vector2i(29, 15): Vector3i(40, 0, 3),
+Vector2i(29, 16): Vector3i(40, 0, 3),
+Vector2i(29, 17): Vector3i(40, 0, 3),
+Vector2i(29, 18): Vector3i(40, 0, 3),
+Vector2i(29, 19): Vector3i(40, 0, 3),
+Vector2i(29, 20): Vector3i(40, 0, 3),
+Vector2i(29, 21): Vector3i(40, 0, 3),
+Vector2i(29, 22): Vector3i(40, 0, 3),
+Vector2i(29, 23): Vector3i(40, 0, 3),
+Vector2i(29, 24): Vector3i(40, 0, 3),
+Vector2i(29, 25): Vector3i(40, 0, 3),
+Vector2i(29, 26): Vector3i(40, 0, 3),
+Vector2i(29, 27): Vector3i(40, 0, 3),
+Vector2i(29, 28): Vector3i(40, 0, 3),
+Vector2i(29, 29): Vector3i(40, 0, 3),
+Vector2i(29, 30): Vector3i(40, 0, 3),
+Vector2i(29, 31): Vector3i(40, 0, 3),
+Vector2i(30, 15): Vector3i(40, 0, 3),
+Vector2i(30, 16): Vector3i(40, 0, 3),
+Vector2i(30, 17): Vector3i(40, 0, 3),
+Vector2i(30, 18): Vector3i(40, 0, 3),
+Vector2i(30, 19): Vector3i(40, 0, 3),
+Vector2i(30, 26): Vector3i(40, 0, 3),
+Vector2i(30, 27): Vector3i(40, 0, 3),
+Vector2i(30, 28): Vector3i(40, 0, 3),
+Vector2i(30, 29): Vector3i(40, 0, 3),
+Vector2i(30, 30): Vector3i(40, 0, 3),
+Vector2i(31, 10): Vector3i(40, 0, 3),
+Vector2i(31, 11): Vector3i(40, 0, 3),
+Vector2i(31, 12): Vector3i(40, 0, 3),
+Vector2i(31, 13): Vector3i(40, 0, 3),
+Vector2i(31, 14): Vector3i(40, 0, 3),
+Vector2i(31, 15): Vector3i(40, 0, 3),
+Vector2i(31, 16): Vector3i(40, 0, 3),
+Vector2i(31, 17): Vector3i(40, 0, 3),
+Vector2i(31, 18): Vector3i(40, 0, 3),
+Vector2i(31, 19): Vector3i(40, 0, 3),
+Vector2i(31, 26): Vector3i(40, 0, 3),
+Vector2i(31, 27): Vector3i(40, 0, 3),
+Vector2i(31, 28): Vector3i(40, 0, 3),
+Vector2i(31, 29): Vector3i(40, 0, 3),
+Vector2i(31, 30): Vector3i(40, 0, 3),
+Vector2i(32, 10): Vector3i(40, 0, 3),
+Vector2i(32, 11): Vector3i(40, 0, 3),
+Vector2i(32, 12): Vector3i(40, 0, 3),
+Vector2i(32, 13): Vector3i(40, 0, 3),
+Vector2i(32, 14): Vector3i(40, 0, 3),
+Vector2i(32, 15): Vector3i(40, 0, 3),
+Vector2i(32, 16): Vector3i(40, 0, 3),
+Vector2i(32, 17): Vector3i(40, 0, 3),
+Vector2i(32, 18): Vector3i(40, 0, 3),
+Vector2i(32, 19): Vector3i(40, 0, 3),
+Vector2i(33, 10): Vector3i(40, 0, 3),
+Vector2i(33, 11): Vector3i(40, 0, 3),
+Vector2i(33, 12): Vector3i(40, 0, 3),
+Vector2i(33, 13): Vector3i(40, 0, 3),
+Vector2i(33, 14): Vector3i(40, 0, 3),
+Vector2i(33, 15): Vector3i(40, 0, 3),
+Vector2i(33, 16): Vector3i(40, 0, 3),
+Vector2i(33, 17): Vector3i(40, 0, 3),
+Vector2i(33, 18): Vector3i(40, 0, 3),
+Vector2i(33, 19): Vector3i(40, 0, 3),
+Vector2i(34, 10): Vector3i(40, 0, 3),
+Vector2i(34, 11): Vector3i(40, 0, 3),
+Vector2i(34, 12): Vector3i(40, 0, 3),
+Vector2i(34, 13): Vector3i(40, 0, 3),
+Vector2i(34, 14): Vector3i(40, 0, 3),
+Vector2i(34, 15): Vector3i(40, 0, 3),
+Vector2i(34, 16): Vector3i(40, 0, 3),
+Vector2i(34, 17): Vector3i(40, 0, 3),
+Vector2i(34, 18): Vector3i(40, 0, 3),
+Vector2i(34, 19): Vector3i(40, 0, 3),
+Vector2i(35, 10): Vector3i(40, 0, 3),
+Vector2i(35, 11): Vector3i(40, 0, 3),
+Vector2i(35, 12): Vector3i(40, 0, 3),
+Vector2i(35, 13): Vector3i(40, 0, 3),
+Vector2i(35, 14): Vector3i(40, 0, 3),
+Vector2i(35, 15): Vector3i(40, 0, 3),
+Vector2i(35, 16): Vector3i(40, 0, 3),
+Vector2i(35, 17): Vector3i(40, 0, 3),
+Vector2i(35, 18): Vector3i(40, 0, 3),
+Vector2i(35, 19): Vector3i(40, 0, 3),
+Vector2i(36, 10): Vector3i(40, 0, 3),
+Vector2i(36, 11): Vector3i(40, 0, 3),
+Vector2i(36, 12): Vector3i(40, 0, 3),
+Vector2i(36, 13): Vector3i(40, 0, 3),
+Vector2i(36, 14): Vector3i(40, 0, 3),
+Vector2i(37, 10): Vector3i(40, 0, 3),
+Vector2i(37, 11): Vector3i(40, 0, 3),
+Vector2i(37, 12): Vector3i(40, 0, 3),
+Vector2i(37, 13): Vector3i(40, 0, 3),
+Vector2i(37, 14): Vector3i(40, 0, 3),
+Vector2i(38, 10): Vector3i(40, 0, 3),
+Vector2i(38, 11): Vector3i(40, 0, 3),
+Vector2i(38, 12): Vector3i(40, 0, 3),
+Vector2i(38, 13): Vector3i(40, 0, 3),
+Vector2i(38, 14): Vector3i(40, 0, 3),
+Vector2i(39, 10): Vector3i(40, 0, 3),
+Vector2i(39, 11): Vector3i(40, 0, 3),
+Vector2i(39, 12): Vector3i(40, 0, 3),
+Vector2i(39, 13): Vector3i(40, 0, 3),
+Vector2i(39, 14): Vector3i(40, 0, 3),
+Vector2i(40, 10): Vector3i(40, 0, 3),
+Vector2i(40, 11): Vector3i(40, 0, 3),
+Vector2i(40, 12): Vector3i(40, 0, 3),
+Vector2i(40, 13): Vector3i(40, 0, 3),
+Vector2i(40, 14): Vector3i(40, 0, 3),
+Vector2i(41, 10): Vector3i(40, 0, 3),
+Vector2i(41, 11): Vector3i(40, 0, 3),
+Vector2i(41, 12): Vector3i(40, 0, 3),
+Vector2i(41, 13): Vector3i(40, 0, 3),
+Vector2i(41, 14): Vector3i(40, 0, 3),
+Vector2i(42, 10): Vector3i(40, 0, 3),
+Vector2i(42, 11): Vector3i(40, 0, 3),
+Vector2i(42, 12): Vector3i(40, 0, 3),
+Vector2i(42, 13): Vector3i(40, 0, 3),
+Vector2i(42, 14): Vector3i(40, 0, 3),
+Vector2i(43, 10): Vector3i(40, 0, 3),
+Vector2i(43, 11): Vector3i(40, 0, 3),
+Vector2i(43, 12): Vector3i(40, 0, 3),
+Vector2i(43, 13): Vector3i(40, 0, 3),
+Vector2i(43, 14): Vector3i(40, 0, 3),
+Vector2i(44, 10): Vector3i(40, 0, 3),
+Vector2i(44, 11): Vector3i(40, 0, 3),
+Vector2i(44, 12): Vector3i(40, 0, 3),
+Vector2i(44, 13): Vector3i(40, 0, 3),
+Vector2i(44, 14): Vector3i(40, 0, 3),
+Vector2i(45, 10): Vector3i(40, 0, 3),
+Vector2i(45, 11): Vector3i(40, 0, 3),
+Vector2i(45, 12): Vector3i(40, 0, 3),
+Vector2i(45, 13): Vector3i(40, 0, 3),
+Vector2i(45, 14): Vector3i(40, 0, 3),
+Vector2i(45, 15): Vector3i(40, 0, 3),
+Vector2i(45, 16): Vector3i(40, 0, 3),
+Vector2i(46, 10): Vector3i(40, 0, 3),
+Vector2i(46, 11): Vector3i(40, 0, 3),
+Vector2i(46, 12): Vector3i(40, 0, 3),
+Vector2i(46, 13): Vector3i(40, 0, 3),
+Vector2i(46, 14): Vector3i(40, 0, 3),
+Vector2i(46, 15): Vector3i(40, 0, 3),
+Vector2i(46, 16): Vector3i(40, 0, 3),
+Vector2i(46, 17): Vector3i(40, 0, 3),
+Vector2i(46, 18): Vector3i(40, 0, 3),
+Vector2i(47, 8): Vector3i(40, 0, 3),
+Vector2i(47, 9): Vector3i(40, 0, 3),
+Vector2i(47, 10): Vector3i(40, 0, 3),
+Vector2i(47, 11): Vector3i(40, 0, 3),
+Vector2i(47, 12): Vector3i(40, 0, 3),
+Vector2i(47, 13): Vector3i(40, 0, 3),
+Vector2i(47, 14): Vector3i(40, 0, 3),
+Vector2i(47, 15): Vector3i(40, 0, 3),
+Vector2i(47, 16): Vector3i(40, 0, 3),
+Vector2i(47, 17): Vector3i(40, 0, 3),
+Vector2i(47, 18): Vector3i(40, 0, 3),
+Vector2i(47, 19): Vector3i(40, 0, 3),
+Vector2i(47, 20): Vector3i(40, 0, 3),
+Vector2i(48, 8): Vector3i(40, 0, 3),
+Vector2i(48, 9): Vector3i(40, 0, 3),
+Vector2i(48, 10): Vector3i(40, 0, 3),
+Vector2i(48, 11): Vector3i(40, 0, 3),
+Vector2i(48, 12): Vector3i(40, 0, 3),
+Vector2i(48, 13): Vector3i(40, 0, 3),
+Vector2i(48, 14): Vector3i(40, 0, 3),
+Vector2i(48, 15): Vector3i(40, 0, 3),
+Vector2i(48, 16): Vector3i(40, 0, 3),
+Vector2i(48, 17): Vector3i(40, 0, 3),
+Vector2i(48, 18): Vector3i(40, 0, 3),
+Vector2i(48, 19): Vector3i(40, 0, 3),
+Vector2i(48, 20): Vector3i(40, 0, 3),
+Vector2i(49, 7): Vector3i(40, 0, 3),
+Vector2i(49, 8): Vector3i(40, 0, 3),
+Vector2i(49, 9): Vector3i(40, 0, 3),
+Vector2i(49, 10): Vector3i(40, 0, 3),
+Vector2i(49, 11): Vector3i(40, 0, 3),
+Vector2i(49, 12): Vector3i(40, 0, 3),
+Vector2i(49, 13): Vector3i(40, 0, 3),
+Vector2i(49, 14): Vector3i(40, 0, 3),
+Vector2i(49, 15): Vector3i(40, 0, 3),
+Vector2i(49, 16): Vector3i(40, 0, 3),
+Vector2i(49, 17): Vector3i(40, 0, 3),
+Vector2i(49, 18): Vector3i(40, 0, 3),
+Vector2i(49, 19): Vector3i(40, 0, 3),
+Vector2i(49, 20): Vector3i(40, 0, 3),
+Vector2i(49, 21): Vector3i(40, 0, 3),
+Vector2i(50, 6): Vector3i(40, 0, 3),
+Vector2i(50, 7): Vector3i(40, 0, 3),
+Vector2i(50, 8): Vector3i(40, 0, 3),
+Vector2i(50, 9): Vector3i(40, 0, 3),
+Vector2i(50, 11): Vector3i(40, 0, 3),
+Vector2i(50, 12): Vector3i(40, 0, 3),
+Vector2i(50, 13): Vector3i(40, 0, 3),
+Vector2i(50, 14): Vector3i(40, 0, 3),
+Vector2i(50, 15): Vector3i(40, 0, 3),
+Vector2i(50, 16): Vector3i(40, 0, 3),
+Vector2i(50, 17): Vector3i(40, 0, 3),
+Vector2i(50, 18): Vector3i(40, 0, 3),
+Vector2i(50, 19): Vector3i(40, 0, 3),
+Vector2i(50, 20): Vector3i(40, 0, 3),
+Vector2i(50, 21): Vector3i(40, 0, 3),
+Vector2i(50, 22): Vector3i(40, 0, 3),
+Vector2i(51, 6): Vector3i(40, 0, 3),
+Vector2i(51, 7): Vector3i(40, 0, 3),
+Vector2i(51, 8): Vector3i(40, 0, 3),
+Vector2i(51, 9): Vector3i(40, 0, 3),
+Vector2i(51, 11): Vector3i(40, 0, 3),
+Vector2i(51, 12): Vector3i(40, 0, 3),
+Vector2i(51, 13): Vector3i(40, 0, 3),
+Vector2i(51, 14): Vector3i(40, 0, 3),
+Vector2i(51, 15): Vector3i(40, 0, 3),
+Vector2i(51, 16): Vector3i(40, 0, 3),
+Vector2i(51, 17): Vector3i(40, 0, 3),
+Vector2i(51, 18): Vector3i(40, 0, 3),
+Vector2i(51, 19): Vector3i(40, 0, 3),
+Vector2i(51, 20): Vector3i(40, 0, 3),
+Vector2i(51, 21): Vector3i(40, 0, 3),
+Vector2i(51, 22): Vector3i(40, 0, 3),
+Vector2i(52, 6): Vector3i(40, 0, 3),
+Vector2i(52, 7): Vector3i(40, 0, 3),
+Vector2i(52, 8): Vector3i(40, 0, 3),
+Vector2i(52, 9): Vector3i(40, 0, 3),
+Vector2i(52, 10): Vector3i(40, 0, 3),
+Vector2i(52, 11): Vector3i(40, 0, 3),
+Vector2i(52, 12): Vector3i(40, 0, 3),
+Vector2i(52, 13): Vector3i(40, 0, 3),
+Vector2i(52, 14): Vector3i(40, 0, 3),
+Vector2i(52, 15): Vector3i(40, 0, 3),
+Vector2i(52, 16): Vector3i(40, 0, 3),
+Vector2i(52, 17): Vector3i(40, 0, 3),
+Vector2i(52, 18): Vector3i(40, 0, 3),
+Vector2i(52, 19): Vector3i(40, 0, 3),
+Vector2i(52, 20): Vector3i(40, 0, 3),
+Vector2i(52, 21): Vector3i(40, 0, 3),
+Vector2i(52, 22): Vector3i(40, 0, 3),
+Vector2i(53, 6): Vector3i(40, 0, 3),
+Vector2i(53, 7): Vector3i(40, 0, 3),
+Vector2i(53, 8): Vector3i(40, 0, 3),
+Vector2i(53, 9): Vector3i(40, 0, 3),
+Vector2i(53, 10): Vector3i(40, 0, 3),
+Vector2i(53, 11): Vector3i(40, 0, 3),
+Vector2i(53, 12): Vector3i(40, 0, 3),
+Vector2i(53, 13): Vector3i(40, 0, 3),
+Vector2i(53, 14): Vector3i(40, 0, 3),
+Vector2i(53, 15): Vector3i(40, 0, 3),
+Vector2i(53, 16): Vector3i(40, 0, 3),
+Vector2i(53, 17): Vector3i(40, 0, 3),
+Vector2i(53, 18): Vector3i(40, 0, 3),
+Vector2i(53, 19): Vector3i(40, 0, 3),
+Vector2i(53, 20): Vector3i(40, 0, 3),
+Vector2i(53, 21): Vector3i(40, 0, 3),
+Vector2i(53, 22): Vector3i(40, 0, 3),
+Vector2i(54, 5): Vector3i(40, 0, 3),
+Vector2i(54, 6): Vector3i(40, 0, 3),
+Vector2i(54, 7): Vector3i(40, 0, 3),
+Vector2i(54, 8): Vector3i(40, 0, 3),
+Vector2i(54, 9): Vector3i(40, 0, 3),
+Vector2i(54, 10): Vector3i(40, 0, 3),
+Vector2i(54, 11): Vector3i(40, 0, 3),
+Vector2i(54, 12): Vector3i(40, 0, 3),
+Vector2i(54, 13): Vector3i(40, 0, 3),
+Vector2i(54, 14): Vector3i(40, 0, 3),
+Vector2i(54, 15): Vector3i(40, 0, 3),
+Vector2i(54, 16): Vector3i(40, 0, 3),
+Vector2i(54, 17): Vector3i(40, 0, 3),
+Vector2i(54, 18): Vector3i(40, 0, 3),
+Vector2i(54, 19): Vector3i(40, 0, 3),
+Vector2i(54, 20): Vector3i(40, 0, 3),
+Vector2i(54, 21): Vector3i(40, 0, 3),
+Vector2i(54, 22): Vector3i(40, 0, 3),
+Vector2i(54, 23): Vector3i(40, 0, 3),
+Vector2i(55, 5): Vector3i(40, 0, 3),
+Vector2i(55, 6): Vector3i(40, 0, 3),
+Vector2i(55, 7): Vector3i(40, 0, 3),
+Vector2i(55, 8): Vector3i(40, 0, 3),
+Vector2i(55, 9): Vector3i(40, 0, 3),
+Vector2i(55, 10): Vector3i(40, 0, 3),
+Vector2i(55, 11): Vector3i(40, 0, 3),
+Vector2i(55, 12): Vector3i(40, 0, 3),
+Vector2i(55, 13): Vector3i(40, 0, 3),
+Vector2i(55, 14): Vector3i(40, 0, 3),
+Vector2i(55, 15): Vector3i(40, 0, 3),
+Vector2i(55, 16): Vector3i(40, 0, 3),
+Vector2i(55, 17): Vector3i(40, 0, 3),
+Vector2i(55, 18): Vector3i(40, 0, 3),
+Vector2i(55, 19): Vector3i(40, 0, 3),
+Vector2i(55, 20): Vector3i(40, 0, 3),
+Vector2i(55, 21): Vector3i(40, 0, 3),
+Vector2i(55, 22): Vector3i(40, 0, 3),
+Vector2i(56, 4): Vector3i(40, 0, 3),
+Vector2i(56, 5): Vector3i(40, 0, 3),
+Vector2i(56, 6): Vector3i(40, 0, 3),
+Vector2i(56, 7): Vector3i(40, 0, 3),
+Vector2i(56, 8): Vector3i(40, 0, 3),
+Vector2i(56, 9): Vector3i(40, 0, 3),
+Vector2i(56, 10): Vector3i(40, 0, 3),
+Vector2i(56, 11): Vector3i(40, 0, 3),
+Vector2i(56, 12): Vector3i(40, 0, 3),
+Vector2i(56, 13): Vector3i(40, 0, 3),
+Vector2i(56, 14): Vector3i(40, 0, 3),
+Vector2i(56, 15): Vector3i(40, 0, 3),
+Vector2i(56, 16): Vector3i(40, 0, 3),
+Vector2i(56, 17): Vector3i(40, 0, 3),
+Vector2i(56, 18): Vector3i(40, 0, 3),
+Vector2i(56, 19): Vector3i(40, 0, 3),
+Vector2i(56, 20): Vector3i(40, 0, 3),
+Vector2i(56, 21): Vector3i(40, 0, 3),
+Vector2i(56, 22): Vector3i(40, 0, 3),
+Vector2i(57, 4): Vector3i(40, 0, 3),
+Vector2i(57, 5): Vector3i(40, 0, 3),
+Vector2i(57, 6): Vector3i(40, 0, 3),
+Vector2i(57, 7): Vector3i(40, 0, 3),
+Vector2i(57, 8): Vector3i(40, 0, 3),
+Vector2i(57, 9): Vector3i(40, 0, 3),
+Vector2i(57, 10): Vector3i(40, 0, 3),
+Vector2i(57, 11): Vector3i(40, 0, 3),
+Vector2i(57, 12): Vector3i(40, 0, 3),
+Vector2i(57, 13): Vector3i(40, 0, 3),
+Vector2i(57, 14): Vector3i(40, 0, 3),
+Vector2i(57, 15): Vector3i(40, 0, 3),
+Vector2i(57, 16): Vector3i(40, 0, 3),
+Vector2i(57, 17): Vector3i(40, 0, 3),
+Vector2i(57, 19): Vector3i(40, 0, 3),
+Vector2i(57, 20): Vector3i(40, 0, 3),
+Vector2i(57, 21): Vector3i(40, 0, 3),
+Vector2i(57, 22): Vector3i(40, 0, 3),
+Vector2i(58, 4): Vector3i(40, 0, 3),
+Vector2i(58, 5): Vector3i(40, 0, 3),
+Vector2i(58, 6): Vector3i(40, 0, 3),
+Vector2i(58, 7): Vector3i(40, 0, 3),
+Vector2i(58, 8): Vector3i(40, 0, 3),
+Vector2i(58, 9): Vector3i(40, 0, 3),
+Vector2i(58, 10): Vector3i(40, 0, 3),
+Vector2i(58, 11): Vector3i(40, 0, 3),
+Vector2i(58, 12): Vector3i(40, 0, 3),
+Vector2i(58, 13): Vector3i(40, 0, 3),
+Vector2i(58, 14): Vector3i(40, 0, 3),
+Vector2i(58, 15): Vector3i(40, 0, 3),
+Vector2i(58, 16): Vector3i(40, 0, 3),
+Vector2i(58, 17): Vector3i(40, 0, 3),
+Vector2i(58, 19): Vector3i(40, 0, 3),
+Vector2i(58, 20): Vector3i(40, 0, 3),
+Vector2i(58, 21): Vector3i(40, 0, 3),
+Vector2i(58, 22): Vector3i(40, 0, 3),
+Vector2i(59, 4): Vector3i(40, 0, 3),
+Vector2i(59, 5): Vector3i(40, 0, 3),
+Vector2i(59, 6): Vector3i(40, 0, 3),
+Vector2i(59, 7): Vector3i(40, 0, 3),
+Vector2i(59, 8): Vector3i(40, 0, 3),
+Vector2i(59, 9): Vector3i(40, 0, 3),
+Vector2i(59, 10): Vector3i(40, 0, 3),
+Vector2i(59, 11): Vector3i(40, 0, 3),
+Vector2i(59, 12): Vector3i(40, 0, 3),
+Vector2i(59, 13): Vector3i(40, 0, 3),
+Vector2i(59, 14): Vector3i(40, 0, 3),
+Vector2i(59, 15): Vector3i(40, 0, 3),
+Vector2i(59, 16): Vector3i(40, 0, 3),
+Vector2i(59, 17): Vector3i(40, 0, 3),
+Vector2i(59, 18): Vector3i(40, 0, 3),
+Vector2i(59, 19): Vector3i(40, 0, 3),
+Vector2i(59, 20): Vector3i(40, 0, 3),
+Vector2i(59, 21): Vector3i(40, 0, 3),
+Vector2i(60, 4): Vector3i(40, 0, 3),
+Vector2i(60, 5): Vector3i(40, 0, 3),
+Vector2i(60, 6): Vector3i(40, 0, 3),
+Vector2i(60, 7): Vector3i(40, 0, 3),
+Vector2i(60, 8): Vector3i(40, 0, 3),
+Vector2i(60, 9): Vector3i(40, 0, 3),
+Vector2i(60, 10): Vector3i(40, 0, 3),
+Vector2i(60, 11): Vector3i(40, 0, 3),
+Vector2i(60, 12): Vector3i(40, 0, 3),
+Vector2i(60, 13): Vector3i(40, 0, 3),
+Vector2i(60, 14): Vector3i(40, 0, 3),
+Vector2i(60, 15): Vector3i(40, 0, 3),
+Vector2i(60, 16): Vector3i(40, 0, 3),
+Vector2i(60, 17): Vector3i(40, 0, 3),
+Vector2i(60, 18): Vector3i(40, 0, 3),
+Vector2i(60, 19): Vector3i(40, 0, 3),
+Vector2i(60, 20): Vector3i(40, 0, 3),
+Vector2i(61, 5): Vector3i(40, 0, 3),
+Vector2i(61, 6): Vector3i(40, 0, 3),
+Vector2i(61, 7): Vector3i(40, 0, 3),
+Vector2i(61, 8): Vector3i(40, 0, 3),
+Vector2i(61, 9): Vector3i(40, 0, 3),
+Vector2i(61, 10): Vector3i(40, 0, 3),
+Vector2i(61, 11): Vector3i(40, 0, 3),
+Vector2i(61, 12): Vector3i(40, 0, 3),
+Vector2i(61, 13): Vector3i(40, 0, 3),
+Vector2i(61, 14): Vector3i(40, 0, 3),
+Vector2i(61, 15): Vector3i(40, 0, 3),
+Vector2i(61, 16): Vector3i(40, 0, 3),
+Vector2i(61, 17): Vector3i(40, 0, 3),
+Vector2i(61, 18): Vector3i(40, 0, 3),
+Vector2i(61, 19): Vector3i(40, 0, 3),
+Vector2i(61, 20): Vector3i(40, 0, 3),
+Vector2i(62, 5): Vector3i(40, 0, 3),
+Vector2i(62, 6): Vector3i(40, 0, 3),
+Vector2i(62, 7): Vector3i(40, 0, 3),
+Vector2i(62, 8): Vector3i(40, 0, 3),
+Vector2i(62, 9): Vector3i(40, 0, 3),
+Vector2i(62, 10): Vector3i(40, 0, 3),
+Vector2i(62, 11): Vector3i(40, 0, 3),
+Vector2i(62, 12): Vector3i(40, 0, 3),
+Vector2i(62, 13): Vector3i(40, 0, 3),
+Vector2i(62, 14): Vector3i(40, 0, 3),
+Vector2i(62, 15): Vector3i(40, 0, 3),
+Vector2i(62, 16): Vector3i(40, 0, 3),
+Vector2i(62, 17): Vector3i(40, 0, 3),
+Vector2i(62, 18): Vector3i(40, 0, 3),
+Vector2i(63, 7): Vector3i(40, 0, 3),
+Vector2i(63, 12): Vector3i(40, 0, 3),
+Vector2i(63, 13): Vector3i(40, 0, 3),
+Vector2i(63, 14): Vector3i(40, 0, 3),
+Vector2i(63, 15): Vector3i(40, 0, 3),
+Vector2i(63, 16): Vector3i(40, 0, 3),
+Vector2i(64, 12): Vector3i(40, 0, 3),
+Vector2i(64, 13): Vector3i(40, 0, 3),
+Vector2i(64, 14): Vector3i(40, 0, 3),
+Vector2i(64, 15): Vector3i(40, 0, 3),
+Vector2i(64, 16): Vector3i(40, 0, 3),
+Vector2i(65, 12): Vector3i(40, 0, 3),
+Vector2i(65, 13): Vector3i(40, 0, 3),
+Vector2i(65, 14): Vector3i(40, 0, 3),
+Vector2i(65, 15): Vector3i(40, 0, 3),
+Vector2i(65, 16): Vector3i(40, 0, 3),
+Vector2i(66, 12): Vector3i(40, 0, 3),
+Vector2i(66, 13): Vector3i(40, 0, 3),
+Vector2i(66, 14): Vector3i(40, 0, 3),
+Vector2i(66, 15): Vector3i(40, 0, 3),
+Vector2i(66, 16): Vector3i(40, 0, 3),
+Vector2i(67, 12): Vector3i(40, 0, 3),
+Vector2i(67, 13): Vector3i(40, 0, 3),
+Vector2i(67, 14): Vector3i(40, 0, 3),
+Vector2i(67, 15): Vector3i(40, 0, 3),
+Vector2i(67, 16): Vector3i(40, 0, 3),
+Vector2i(67, 17): Vector3i(40, 0, 3),
+Vector2i(67, 18): Vector3i(40, 0, 3),
+Vector2i(67, 19): Vector3i(40, 0, 3),
+Vector2i(67, 20): Vector3i(40, 0, 3),
+Vector2i(67, 21): Vector3i(40, 0, 3),
+Vector2i(67, 22): Vector3i(40, 0, 3),
+Vector2i(68, 12): Vector3i(40, 0, 3),
+Vector2i(68, 13): Vector3i(40, 0, 3),
+Vector2i(68, 14): Vector3i(40, 0, 3),
+Vector2i(68, 15): Vector3i(40, 0, 3),
+Vector2i(68, 16): Vector3i(40, 0, 3),
+Vector2i(68, 17): Vector3i(40, 0, 3),
+Vector2i(68, 18): Vector3i(40, 0, 3),
+Vector2i(68, 19): Vector3i(40, 0, 3),
+Vector2i(68, 20): Vector3i(40, 0, 3),
+Vector2i(68, 21): Vector3i(40, 0, 3),
+Vector2i(68, 22): Vector3i(40, 0, 3),
+Vector2i(69, 12): Vector3i(40, 0, 3),
+Vector2i(69, 13): Vector3i(40, 0, 3),
+Vector2i(69, 14): Vector3i(40, 0, 3),
+Vector2i(69, 15): Vector3i(40, 0, 3),
+Vector2i(69, 16): Vector3i(40, 0, 3),
+Vector2i(69, 17): Vector3i(40, 0, 3),
+Vector2i(69, 18): Vector3i(40, 0, 3),
+Vector2i(69, 19): Vector3i(40, 0, 3),
+Vector2i(69, 20): Vector3i(40, 0, 3),
+Vector2i(69, 21): Vector3i(40, 0, 3),
+Vector2i(69, 22): Vector3i(40, 0, 3),
+Vector2i(70, 16): Vector3i(40, 0, 3),
+Vector2i(70, 17): Vector3i(40, 0, 3),
+Vector2i(70, 18): Vector3i(40, 0, 3),
+Vector2i(70, 19): Vector3i(40, 0, 3),
+Vector2i(70, 20): Vector3i(40, 0, 3),
+Vector2i(70, 21): Vector3i(40, 0, 3),
+Vector2i(70, 22): Vector3i(40, 0, 3),
+Vector2i(71, 16): Vector3i(40, 0, 3),
+Vector2i(71, 17): Vector3i(40, 0, 3),
+Vector2i(71, 18): Vector3i(40, 0, 3),
+Vector2i(71, 19): Vector3i(40, 0, 3),
+Vector2i(71, 20): Vector3i(40, 0, 3),
+Vector2i(71, 21): Vector3i(40, 0, 3),
+Vector2i(71, 22): Vector3i(40, 0, 3)
+})
+wall_overrides = Dictionary[Vector2i, bool]({
+Vector2i(20, 15): false,
+Vector2i(20, 16): false,
+Vector2i(20, 17): false,
+Vector2i(20, 18): false,
+Vector2i(20, 19): false,
+Vector2i(20, 20): true,
+Vector2i(21, 14): true,
+Vector2i(21, 15): false,
+Vector2i(21, 16): false,
+Vector2i(21, 17): false,
+Vector2i(21, 18): false,
+Vector2i(21, 19): false,
+Vector2i(21, 20): true,
+Vector2i(23, 15): false,
+Vector2i(23, 16): false,
+Vector2i(23, 17): false,
+Vector2i(23, 18): false,
+Vector2i(23, 19): false,
+Vector2i(23, 20): true,
+Vector2i(24, 14): true,
+Vector2i(24, 15): false,
+Vector2i(24, 16): false,
+Vector2i(24, 17): false,
+Vector2i(24, 18): false,
+Vector2i(24, 19): false,
+Vector2i(24, 20): true,
+Vector2i(49, 10): false,
+Vector2i(50, 9): false,
+Vector2i(50, 10): true,
+Vector2i(51, 9): false,
+Vector2i(51, 10): true,
+Vector2i(56, 18): false,
+Vector2i(57, 17): false,
+Vector2i(57, 18): true,
+Vector2i(58, 17): false,
+Vector2i(58, 18): true
+})
+hole_overrides = Dictionary[Vector2i, bool]({
+Vector2i(21, 15): true,
+Vector2i(21, 16): true,
+Vector2i(21, 17): true,
+Vector2i(21, 18): true,
+Vector2i(21, 19): true,
+Vector2i(24, 15): true,
+Vector2i(24, 16): true,
+Vector2i(24, 17): true,
+Vector2i(24, 18): true,
+Vector2i(24, 19): true,
+Vector2i(50, 10): false,
+Vector2i(51, 10): false,
+Vector2i(57, 18): false,
+Vector2i(58, 18): false
+})
+entities = Array[ExtResource("1_fouvr")]([SubResource("Resource_rdhe7"), SubResource("Resource_16hp4"), SubResource("Resource_vk8hc"), SubResource("Resource_g4i8f"), SubResource("Resource_4s8ph"), SubResource("Resource_cadqh"), SubResource("Resource_e3iih"), SubResource("Resource_gw23r"), SubResource("Resource_bl7ji"), SubResource("Resource_vndvr"), SubResource("Resource_g32jo"), SubResource("Resource_nemgt"), SubResource("Resource_72t2u"), SubResource("Resource_1pyr3"), SubResource("Resource_crhn6"), SubResource("Resource_6hprp"), SubResource("Resource_3r1qj"), SubResource("Resource_a3sfd"), SubResource("Resource_0qafn"), SubResource("Resource_7w45p"), SubResource("Resource_g5ukb"), SubResource("Resource_jnxjx"), SubResource("Resource_4bu5c"), SubResource("Resource_tuyav"), SubResource("Resource_rvgif"), SubResource("Resource_spccl"), SubResource("Resource_eo2is"), SubResource("Resource_wxnx0"), SubResource("Resource_2h145"), SubResource("Resource_4vf7j"), SubResource("Resource_57id5"), SubResource("Resource_n7uap"), SubResource("Resource_0or0g"), SubResource("Resource_5fvpi"), SubResource("Resource_ax07k"), SubResource("Resource_dnopx"), SubResource("Resource_x1elv"), SubResource("Resource_46tp2")])
